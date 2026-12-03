@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        label {
+            display: block;
+            margin-top: 14px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 22px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .error {
+            color: #dc2626;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Registration</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+            <div
+                id="{{ field.name }}-container"
+                {% if field.name == 'cycle' %}
+                    style="display: none;"
+                {% endif %}
+            >
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Create Account</button>
+    </form>
+
+</div>
+
+<script>
+    const semesterDropdown = document.getElementById('id_semester');
+    const cycleContainer = document.getElementById('cycle-container');
+    const cycleDropdown = document.getElementById('id_cycle');
+
+    function updateCycleField() {
+        const semester = semesterDropdown.value;
+
+        if (semester === '1' || semester === '2') {
+            cycleContainer.style.display = 'block';
+            cycleDropdown.required = true;
+        } else {
+            cycleContainer.style.display = 'none';
+            cycleDropdown.required = false;
+            cycleDropdown.value = '';
+        }
+    }
+
+    semesterDropdown.addEventListener('change', updateCycleField);
+
+    // Run once when the page loads
+    updateCycleField();
+</script>
+
+</body>
+</html>

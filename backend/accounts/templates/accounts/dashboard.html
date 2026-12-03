@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+        }
+
+        header {
+            background: #1e293b;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .logout {
+            color: white;
+            background: #dc2626;
+            padding: 9px 15px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Campus Notes Sharing</h2>
+    <a class="logout" href="{% url 'logout' %}">Logout</a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Welcome, {{ request.user.full_name }}!</h1>
+        <p>You have successfully logged in to Campus Notes Sharing.</p>
+        <p>USN: {{ request.user.usn|default:"Not updated yet" }}</p>
+        <p>Semester: {{ request.user.semester }}</p>
+        <p>Branch: {{ request.user.branch|default:"Not selected" }}</p>
+    </div>
+
+    <div class="features">
+
+        <div class="card">
+            <h3>Upload Notes</h3>
+            <p>Share your academic notes with other students.</p>
+        </div>
+
+        <div class="card">
+            <h3>View Notes</h3>
+            <p>Access notes shared by other students.</p>
+        </div>
+
+        <div class="card">
+            <h3>My Profile</h3>
+            <p>View and manage your student information.</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
