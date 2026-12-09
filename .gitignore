@@ -1,16 +1,17 @@
 
-# Python virtual environment
-.venv/
-
-# Python cache
+# Python
 __pycache__/
 *.py[cod]
+venv/
+.venv/
 
-# Local database
-db.sqlite3
-
-# Environment secrets
+# Django
 .env
+db.sqlite3
+media/
 
-# macOS files
+# macOS
 .DS_Store
+
+# IDE
+.vscode/

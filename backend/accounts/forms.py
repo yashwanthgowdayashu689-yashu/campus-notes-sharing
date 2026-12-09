@@ -48,15 +48,15 @@ class StudentRegistrationForm(forms.ModelForm):
             '2', '3', '4', '5', '6', '7', '8'
         ]
 
-def clean_branch(self):
-    branch = self.cleaned_data.get('branch')
+    def clean_branch(self):
+        branch = self.cleaned_data.get('branch')
 
-    if not branch:
-        raise forms.ValidationError(
-            'Please select your branch.'
-        )
+        if not branch:
+            raise forms.ValidationError(
+                'Please select your branch.'
+            )
 
-    return branch
+        return branch
 
     def clean_usn(self):
         usn = self.cleaned_data.get('usn')
