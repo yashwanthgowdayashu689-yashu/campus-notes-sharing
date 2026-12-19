@@ -15,3 +15,14 @@ media/
 
 # IDE
 .vscode/
+
+# Nested duplicate repository
+campus-notes-sharing/
+
+# Local database backups
+*.sqlite3
+backend/*cleanup*.json
+
+# Subject catalogue backups
+backend/notes/data/*.backup
+backend/notes/data/*.before_recovery

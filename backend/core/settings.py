@@ -3,16 +3,34 @@
 Django settings for core project.
 """
 
+import os
 from pathlib import Path
+from dotenv import load_dotenv
+
 
 # Base directory
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Load environment variables from main project folder
+load_dotenv(BASE_DIR.parent / '.env')
+
 
 # Security settings
-SECRET_KEY = 'django-insecure-change-this-before-deployment'
-DEBUG = True
-ALLOWED_HOSTS = []
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+
+if not SECRET_KEY:
+    raise ValueError("DJANGO_SECRET_KEY is missing from .env")
+
+DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
+
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get(
+        'ALLOWED_HOSTS',
+        '127.0.0.1,localhost'
+    ).split(',')
+    if host.strip()
+]
 
 
 # Application definition
@@ -37,6 +55,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'accounts.middleware.StudentActivityMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -78,17 +97,16 @@ DATABASES = {
 
 # Custom Student User Model
 AUTH_USER_MODEL = 'accounts.Student'
+
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'login'
 
 
-# Email and USN Login Authentication
-
+# Authentication
 AUTHENTICATION_BACKENDS = [
     'accounts.backend.EmailOrUSNBackend',
 ]
-
 
 
 # Password validation
@@ -110,17 +128,38 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Internationalization
 LANGUAGE_CODE = 'en-us'
+
 TIME_ZONE = 'Asia/Kolkata'
+
 USE_I18N = True
+
 USE_TZ = True
 
 
 # Static files
 STATIC_URL = 'static/'
 
+MEDIA_URL = '/media/'
 
-# Email configuration (development)
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+
+# Gmail SMTP Configuration
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+
+EMAIL_HOST = 'smtp.gmail.com'
+
+EMAIL_PORT = 587
+
+EMAIL_USE_TLS = True
+
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
+
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
+
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+PASSWORD_RESET_TIMEOUT = 3600
 
 
 # Default primary key

@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>RIT Campus Notes Portal</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    margin: 0;
+}
+
+header {
+    background-color: #183b65;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.container {
+    width: 85%;
+    margin: 35px auto;
+}
+
+.welcome {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #183b65;
+}
+
+.options {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: white;
+    padding: 30px 20px;
+    border-radius: 10px;
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+    box-shadow: 0 0 8px #ccc;
+}
+
+.card h2 {
+    font-size: 21px;
+}
+
+.card p {
+    color: #555;
+    line-height: 1.5;
+}
+
+.card a {
+    display: inline-block;
+    background-color: #183b65;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.card a:hover {
+    background-color: #285b91;
+}
+
+.logout {
+    display: block;
+    text-align: center;
+    margin: 35px;
+    color: #183b65;
+}
+
+footer {
+    background-color: #183b65;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>RIT CAMPUS NOTES PORTAL</h1>
+<p>Your Engineering Study Materials Hub</p>
+</header>
+
+<div class="container">
+
+<div class="welcome">
+<h2>Welcome, {{ request.user.full_name }}!</h2>
+<p>USN: {{ request.user.usn }}</p>
+<p>Branch: {{ request.user.get_branch_display }}</p>
+<p>Semester: {{ request.user.semester }}</p>
+<p>Access your engineering study materials from one place.</p>
+</div>
+
+<div class="options">
+
+<div class="card">
+<h2>Explore Notes</h2>
+<p>Browse subjects and labs by syllabus, engineering branch and semester.</p>
+<a href="/notes/explore/">Explore Now</a>
+</div>
+
+<div class="card">
+<h2>Upload Notes</h2>
+<p>Share your study materials with other students.</p>
+<a href="/notes/upload/">Upload Now</a>
+</div>
+
+<div class="card">
+<h2>My Uploaded Notes</h2>
+<p>View your uploaded notes and check their approval status.</p>
+<a href="/notes/my-notes/">View My Notes</a>
+</div>
+
+</div>
+
+<a class="logout" href="/accounts/logout/">Logout</a>
+
+</div>
+
+<footer>
+<p>RIT Campus Notes Portal | Rajeev Institute of Technology, Hassan</p>
+</footer>
+
+</body>
+</html>

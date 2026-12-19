@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Explore Notes - RIT Campus Notes Portal</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    margin: 0;
+}
+
+header {
+    background-color: #183b65;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+.container {
+    width: 85%;
+    margin: 30px auto;
+}
+
+.selection, .subjects {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #183b65;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    background-color: #183b65;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.subject-card {
+    background-color: #f0f4f8;
+    padding: 15px;
+    margin: 12px 0;
+    border-left: 5px solid #2563eb;
+    border-radius: 5px;
+}
+
+.subject-card a {
+    color: #183b65;
+    text-decoration: none;
+}
+
+.subject-card a:hover {
+    text-decoration: underline;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin: 25px;
+    color: #183b65;
+}
+</style>
+</head>
+
+<body>
+
+{% include 'partials/home_button.html' %}
+
+<header>
+<h1>EXPLORE NOTES</h1>
+<p>Find your subjects and study materials</p>
+</header>
+
+<div class="container">
+
+<div class="selection">
+
+<h2>Select Your Details</h2>
+
+<form method="GET">
+
+<label>Select Syllabus</label>
+<select name="syllabus">
+<option value="VTU" {% if syllabus == "VTU" %}selected{% endif %}>VTU 2022 Scheme</option>
+<option value="Autonomous" {% if syllabus == "Autonomous" %}selected{% endif %}>RIT Autonomous</option>
+</select>
+
+<label>Select Branch</label>
+<select name="branch" required>
+<option value="">Select Branch</option>
+
+{% for value, label in branches %}
+<option value="{{ value }}" {% if branch == value %}selected{% endif %}>
+{{ label }}
+</option>
+{% endfor %}
+
+</select>
+
+<label>Select Semester</label>
+<select name="semester" required>
+<option value="">Select Semester</option>
+
+{% for item in semesters %}
+<option value="{{ item }}" {% if semester == item|stringformat:"s" %}selected{% endif %}>
+Semester {{ item }}
+</option>
+{% endfor %}
+
+</select>
+
+<button type="submit">Show Subjects</button>
+
+</form>
+</div>
+
+{% if branch and semester %}
+
+<div class="subjects">
+
+<h2>Available Subjects</h2>
+
+<p><b>Branch:</b> {{ branch }}</p>
+<p><b>Semester:</b> {{ semester }}</p>
+
+{% for subject in subjects %}
+
+<div class="subject-card">
+
+<h3>
+<a href="{% url 'subject_notes' subject.id %}">
+{{ subject.code }} - {{ subject.name }}
+</a>
+</h3>
+
+<p>{{ subject.get_subject_type_display }}</p>
+
+<a href="{% url 'subject_notes' subject.id %}">View Notes</a>
+
+</div>
+
+{% empty %}
+
+<p>No subjects have been added to this semester yet.</p>
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+<a class="back" href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

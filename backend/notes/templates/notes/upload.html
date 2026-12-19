@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Upload Study Notes</title>
+
+<style>
+body {
+    font-family: Arial;
+    background-color: #f0f4f8;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 450px;
+    max-width: 90%;
+    margin: 50px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #234567;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #234567;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #123047;
+}
+
+a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #234567;
+}
+</style>
+</head>
+
+<body>
+{% include 'partials/home_button.html' %}
+<div class="container">
+
+<h1>Upload Study Notes</h1>
+
+<h2>Step 1: Select Branch and Semester</h2>
+
+<form method="GET">
+
+<label>Select Branch</label>
+
+<select name="branch" required>
+<option value="">Select Branch</option>
+
+{% for value, label in branches %}
+<option value="{{ value }}" {% if branch == value %}selected{% endif %}>
+{{ label }}
+</option>
+{% endfor %}
+
+</select>
+
+<label>Select Semester</label>
+
+<select name="semester" required>
+<option value="">Select Semester</option>
+
+{% for item in semesters %}
+<option value="{{ item }}" {% if semester == item|stringformat:"s" %}selected{% endif %}>
+Semester {{ item }}
+</option>
+{% endfor %}
+
+</select>
+
+<button type="submit">Show Subjects</button>
+
+</form>
+
+{% if branch and semester %}
+
+<hr>
+
+<h2>Step 2: Upload Your Notes</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+{{ form.title.label_tag }}
+{{ form.title }}
+
+{{ form.subject_catalog.label_tag }}
+{{ form.subject_catalog }}
+
+{{ form.description.label_tag }}
+{{ form.description }}
+
+{{ form.file.label_tag }}
+{{ form.file }}
+
+<input type="hidden" name="branch" value="{{ branch }}">
+<input type="hidden" name="semester" value="{{ semester }}">
+
+<button type="submit">Upload Notes</button>
+
+</form>
+
+{% endif %}
+
+<a href="/accounts/dashboard/">Back to Dashboard</a>
+<a href="/notes/my-notes/">My Uploaded Notes</a>
+
+</div>
+
+</body>
+</html>

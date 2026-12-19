@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Students - RIT Admin</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+}
+
+header {
+    background: #183b65;
+    color: white;
+    padding: 22px;
+}
+
+.container {
+    width: 92%;
+    margin: 30px auto;
+}
+
+.box {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 13px;
+    text-align: left;
+}
+
+th {
+    background: #183b65;
+    color: white;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 20px;
+    background: #183b65;
+    color: white;
+    padding: 12px 18px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>STUDENT MANAGEMENT</h1>
+<p>Registered RIT students</p>
+</header>
+
+<div class="container">
+
+<div class="box">
+
+<h2>Registered Students</h2>
+
+<p>Total Students: {{ students.count }}</p>
+
+<table>
+
+<tr>
+<th>Full Name</th>
+<th>Email</th>
+<th>USN</th>
+<th>Branch</th>
+<th>Semester</th>
+<th>Phone Number</th>
+<th>Registration Date</th>
+</tr>
+
+{% for student in students %}
+
+<tr>
+<td>{{ student.full_name }}</td>
+<td>{{ student.email }}</td>
+<td>{{ student.usn|default:"Not provided" }}</td>
+<td>{{ student.get_branch_display }}</td>
+<td>{{ student.semester }}</td>
+<td>{{ student.phone_number }}</td>
+<td>{{ student.date_joined|date:"d-m-Y" }}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="7">No students registered yet.</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<a class="back" href="{% url 'admin_dashboard' %}">Back to Admin Dashboard</a>
+
+</div>
+</div>
+
+</body>
+</html>

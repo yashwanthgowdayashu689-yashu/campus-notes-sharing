@@ -4,8 +4,11 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login as auth_login
 from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.decorators import login_required
+from django.utils import timezone
 
 from .forms import StudentRegistrationForm
+from .models import LoginActivity
+from notes.models import Subject
 
 
 # Student Registration
@@ -50,6 +53,12 @@ def student_login(request):
 
         if student is not None:
             auth_login(request, student)
+
+            LoginActivity.objects.create(
+                student=student,
+                session_key=request.session.session_key
+            )
+
             return redirect('dashboard')
 
         messages.error(
@@ -64,14 +73,60 @@ def student_login(request):
 @login_required
 def dashboard(request):
 
+    syllabus = request.GET.get('syllabus', '')
+    branch = request.GET.get('branch', '')
+    semester = request.GET.get('semester', '')
+
+    subjects = Subject.objects.none()
+
+    if syllabus and branch and semester:
+
+        subjects = Subject.objects.filter(
+            syllabus=syllabus,
+            branch=branch,
+            semester=semester
+        ).order_by('name')
+
+    branches = [
+        'Computer Science and Engineering',
+        'Artificial Intelligence and Machine Learning',
+        'Artificial Intelligence and Data Science',
+        'Information Science and Engineering',
+        'Electronics and Communication Engineering',
+        'Electrical and Electronics Engineering',
+        'Mechanical Engineering',
+        'Civil Engineering',
+        'VLSI Design and Technology',
+    ]
+
+    semesters = range(1, 9)
+
     return render(
         request,
-        'accounts/dashboard.html'
+        'accounts/dashboard.html',
+        {
+            'subjects': subjects,
+            'syllabus': syllabus,
+            'branch': branch,
+            'semester': semester,
+            'branches': branches,
+            'semesters': semesters,
+        }
     )
 
 
 # Student Logout
+@login_required
 def student_logout(request):
+
+    activity = LoginActivity.objects.filter(
+        student=request.user,
+        logout_at__isnull=True
+    ).order_by('-login_at').first()
+
+    if activity:
+        activity.logout_at = timezone.now()
+        activity.save(update_fields=['logout_at'])
 
     auth_logout(request)
 

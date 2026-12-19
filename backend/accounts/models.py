@@ -154,3 +154,36 @@ class Student(AbstractUser):
 
     def __str__(self):
         return self.full_name
+
+
+# Student Login and Logout Activity
+class LoginActivity(models.Model):
+
+    student = models.ForeignKey(
+        Student,
+        on_delete=models.CASCADE,
+        related_name='login_activities'
+    )
+
+    login_at = models.DateTimeField(auto_now_add=True)
+
+    logout_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    last_activity_at = models.DateTimeField(
+        auto_now=True
+    )
+
+    session_key = models.CharField(
+        max_length=40,
+        blank=True,
+        null=True
+    )
+
+    class Meta:
+        ordering = ['-login_at']
+
+    def __str__(self):
+        return f"{self.student.email} - {self.login_at}"

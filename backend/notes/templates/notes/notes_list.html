@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Notes Library</title>
+
+<style>
+body {
+    font-family: Arial;
+    background-color: #f0f4f8;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+h1 {
+    text-align: center;
+    color: #234567;
+}
+
+.note {
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+a {
+    color: #234567;
+    text-decoration: none;
+}
+
+.upload {
+    display: inline-block;
+    background-color: #234567;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+
+.search-box {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+input, select {
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px 15px;
+    background-color: #234567;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #162f49;
+}
+
+.download {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.dashboard {
+    display: inline-block;
+    background-color: #198754;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+{% include 'partials/home_button.html' %}
+<div class="container">
+
+<h1>Campus Notes Library</h1>
+
+<a class="dashboard" href="/accounts/dashboard/">Back to Dashboard</a>
+
+<a class="upload" href="/notes/upload/">Upload New Notes</a>
+
+<hr>
+
+<form method="GET" class="search-box">
+
+<input type="text" name="search"
+placeholder="Search by title or subject"
+value="{{ search }}">
+
+<select name="semester">
+<option value="">All Semesters</option>
+<option value="1">Semester 1</option>
+<option value="2">Semester 2</option>
+<option value="3">Semester 3</option>
+<option value="4">Semester 4</option>
+<option value="5">Semester 5</option>
+<option value="6">Semester 6</option>
+<option value="7">Semester 7</option>
+<option value="8">Semester 8</option>
+</select>
+
+<button type="submit">Search</button>
+
+<a href="/notes/list/">Clear</a>
+
+</form>
+
+<hr>
+
+{% for note in notes %}
+
+<div class="note">
+
+<h2>{{ note.title }}</h2>
+
+<p><b>Subject:</b> {{ note.subject }}</p>
+
+<p><b>Semester:</b> {{ note.semester }}</p>
+
+<p><b>Description:</b> {{ note.description }}</p>
+
+<p><b>Uploaded by:</b> {{ note.uploaded_by }}</p>
+
+<a class="download" href="{{ note.file.url }}" download>Download Notes</a>
+
+</div>
+
+{% empty %}
+
+<p>No notes found.</p>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Uploaded Notes</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    text-align: center;
+    color: #1e3a8a;
+}
+
+.container {
+    background-color: white;
+    padding: 25px;
+    margin: auto;
+    max-width: 1100px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.navigation {
+    margin-bottom: 20px;
+}
+
+.navigation a {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #234567;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+
+.navigation a:hover {
+    background-color: #162f49;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background-color: #2563eb;
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background-color: #eff6ff;
+}
+
+.status {
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-weight: bold;
+}
+
+.pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.approved {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.rejected {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+</style>
+</head>
+
+<body>
+{% include 'partials/home_button.html' %}
+<div class="container">
+
+<h1>My Uploaded Notes</h1>
+
+<div class="navigation">
+
+<a href="/accounts/dashboard/">Back to Dashboard</a>
+
+<a href="/notes/upload/">Upload New Notes</a>
+
+<a href="/notes/list/">View All Notes</a>
+
+</div>
+
+<table>
+
+<tr>
+<th>Title</th>
+<th>Subject</th>
+<th>Semester</th>
+<th>Status</th>
+<th>Uploaded At</th>
+<th>Rejection Reason</th>
+</tr>
+
+{% for note in notes %}
+
+<tr>
+<td>{{ note.title }}</td>
+<td>{{ note.subject }}</td>
+<td>{{ note.semester }}</td>
+
+<td>
+<span class="status {{ note.status }}">
+{{ note.status|title }}
+</span>
+</td>
+
+<td>{{ note.uploaded_at|date:"d-m-Y" }}</td>
+<td>{{ note.rejection_reason|default:"-" }}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="6">You have not uploaded any notes.</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

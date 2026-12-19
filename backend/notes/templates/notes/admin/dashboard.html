@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard - RIT Campus Notes Portal</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+}
+header {
+    background: #183b65;
+    color: white;
+    padding: 22px;
+}
+.container {
+    width: 90%;
+    margin: 30px auto;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+}
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+.card h2 {
+    color: #183b65;
+}
+.card p {
+    font-size: 30px;
+    font-weight: bold;
+}
+a {
+    display: inline-block;
+    background: #183b65;
+    color: white;
+    padding: 12px 18px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin: 10px 10px 0 0;
+}
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+th, td {
+    padding: 13px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+th {
+    background: #183b65;
+    color: white;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>RIT ADMIN DASHBOARD</h1>
+<p>Campus Notes Portal Management</p>
+</header>
+
+<div class="container">
+
+<div class="cards">
+
+<div class="card">
+<h2>Total Students</h2>
+<p>{{ total_students }}</p>
+</div>
+
+<div class="card">
+<h2>Total Notes</h2>
+<p>{{ total_notes }}</p>
+</div>
+
+<div class="card">
+<h2>Pending Notes</h2>
+<p>{{ pending_notes }}</p>
+</div>
+
+<div class="card">
+<h2>Approved Notes</h2>
+<p>{{ approved_notes }}</p>
+</div>
+
+<div class="card">
+<h2>Rejected Notes</h2>
+<p>{{ rejected_notes }}</p>
+</div>
+
+
+<div class="stat-card">
+    <h3>Total Logins</h3>
+    <p>{{ total_logins }}</p>
+</div>
+
+<div class="stat-card">
+    <h3>Total Logouts</h3>
+    <p>{{ total_logouts }}</p>
+</div>
+
+<div class="stat-card">
+    <h3>Currently Online</h3>
+    <p>{{ online_students }}</p>
+</div>
+
+</div>
+
+<h2>Admin Management</h2>
+
+<a href="{% url 'admin_notes' %}">Manage Notes</a>
+<a href="{% url 'admin_students' %}">Manage Students</a>
+<a href="{% url 'dashboard' %}">Student Dashboard</a>
+
+<h2>Recent Uploads</h2>
+
+<table>
+<tr>
+<th>Title</th>
+<th>Uploaded By</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+
+{% for note in recent_notes %}
+<tr>
+<td>{{ note.title }}</td>
+<td>{{ note.uploaded_by.full_name }}</td>
+<td>{{ note.get_status_display }}</td>
+<td>{{ note.uploaded_at|date:"d-m-Y" }}</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="4">No notes uploaded yet.</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+</body>
+</html>
