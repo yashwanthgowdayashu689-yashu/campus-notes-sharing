@@ -11,11 +11,11 @@ class Subject(models.Model):
     ]
 
     TYPE_CHOICES = [
-    ('theory', 'Theory'),
-    ('lab', 'Lab'),
-    ('practical', 'Practical'),
-    ('elective', 'Elective'),
-]
+        ('theory', 'Theory'),
+        ('lab', 'Lab'),
+        ('practical', 'Practical'),
+        ('elective', 'Elective'),
+    ]
 
     CYCLE_CHOICES = [
         ('', 'Not Applicable'),
@@ -60,6 +60,30 @@ class Subject(models.Model):
         return f"{self.code} - {self.name} - Sem {self.semester}"
 
 
+class Module(models.Model):
+
+    subject = models.ForeignKey(
+        Subject,
+        on_delete=models.CASCADE,
+        related_name='modules'
+    )
+
+    number = models.PositiveSmallIntegerField()
+
+    title = models.CharField(
+        max_length=200,
+        default='',
+        blank=True
+    )
+
+    class Meta:
+        ordering = ['number']
+        unique_together = ('subject', 'number')
+
+    def __str__(self):
+        return f"{self.subject.name} - Module {self.number}"
+
+
 class Note(models.Model):
 
     STATUS_CHOICES = [
@@ -74,6 +98,14 @@ class Note(models.Model):
 
     subject_catalog = models.ForeignKey(
         Subject,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='notes'
+    )
+
+    module = models.ForeignKey(
+        Module,
         on_delete=models.SET_NULL,
         null=True,
         blank=True,

@@ -59,7 +59,9 @@ a {
 </head>
 
 <body>
+
 {% include 'partials/home_button.html' %}
+
 <div class="container">
 
 <h1>Upload Study Notes</h1>
@@ -114,11 +116,27 @@ Semester {{ item }}
 {{ form.subject_catalog.label_tag }}
 {{ form.subject_catalog }}
 
+<label for="id_module">Select Module</label>
+
+<select name="module" id="id_module" required>
+<option value="">Select Subject First</option>
+</select>
+
 {{ form.description.label_tag }}
 {{ form.description }}
 
 {{ form.file.label_tag }}
 {{ form.file }}
+
+{% if form.file.errors %}
+    <p style="color:red;">
+        {{ form.file.errors }}
+    </p>
+{% endif %}
+
+{% if form.errors %}
+    <p style="color:red;">Please correct the errors below.</p>
+{% endif %}
 
 <input type="hidden" name="branch" value="{{ branch }}">
 <input type="hidden" name="semester" value="{{ semester }}">
@@ -133,6 +151,52 @@ Semester {{ item }}
 <a href="/notes/my-notes/">My Uploaded Notes</a>
 
 </div>
+
+<script>
+
+const subjectDropdown = document.getElementById('id_subject_catalog');
+const moduleDropdown = document.getElementById('id_module');
+
+if (subjectDropdown && moduleDropdown) {
+
+    subjectDropdown.addEventListener('change', function() {
+
+        const subjectId = this.value;
+
+        moduleDropdown.innerHTML = '<option value="">Loading Modules...</option>';
+
+        if (!subjectId) {
+            moduleDropdown.innerHTML = '<option value="">Select Subject First</option>';
+            return;
+        }
+
+        fetch("{% url 'get_subject_modules' %}?subject_id=" + subjectId)
+            .then(response => response.json())
+            .then(data => {
+
+                moduleDropdown.innerHTML = '<option value="">Select Module</option>';
+
+                data.forEach(module => {
+
+                    const option = document.createElement('option');
+
+                    option.value = module.id;
+                    option.textContent = module.name;
+
+                    moduleDropdown.appendChild(option);
+
+                });
+
+            })
+            .catch(error => {
+                moduleDropdown.innerHTML = '<option value="">Unable to load modules</option>';
+            });
+
+    });
+
+}
+
+</script>
 
 </body>
 </html>

@@ -1,7 +1,7 @@
 from datetime import timedelta
 from django.utils import timezone
 from accounts.models import Student, LoginActivity
-from django.http import FileResponse, HttpResponseNotFound
+from django.http import FileResponse, HttpResponseNotFound, JsonResponse
 from django.views.decorators.http import require_GET
 from functools import wraps
 from django.http import HttpResponseForbidden
@@ -13,8 +13,7 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 
 from .forms import NoteUploadForm
-from .models import Note, Subject
-
+from .models import Note, Subject, Module
 
 BRANCHES = [
     ('Computer Science and Engineering', 'Computer Science and Engineering'),
@@ -74,20 +73,47 @@ def explore_notes(request):
     })
 
 
+
 @login_required
 def subject_notes(request, subject_id):
 
     subject = get_object_or_404(Subject, id=subject_id)
 
-    notes = Note.objects.filter(
+    modules = Module.objects.filter(
+        subject=subject
+    ).order_by('number')
+
+    unassigned_notes = Note.objects.filter(
         subject_catalog=subject,
+        module__isnull=True,
         status='approved'
     ).order_by('-uploaded_at')
 
     return render(request, 'notes/subject_notes.html', {
         'subject': subject,
-        'notes': notes,
+        'modules': modules,
+        'unassigned_notes': unassigned_notes,
     })
+
+
+@login_required
+def get_subject_modules(request):
+
+    subject_id = request.GET.get('subject_id')
+
+    modules = Module.objects.filter(
+        subject_id=subject_id
+    ).order_by('number')
+
+    data = [
+        {
+            'id': module.id,
+            'name': module.title or f'Module {module.number}'
+        }
+        for module in modules
+    ]
+
+    return JsonResponse(data, safe=False)
 
 
 @login_required
@@ -100,15 +126,13 @@ def upload_note(request):
     initial_data = {
         'branch': student_branch,
         'semester': str(request.user.semester),
-        'cycle': student_cycle,
     }
 
     if request.method == 'POST':
 
         form = NoteUploadForm(
             request.POST,
-            request.FILES,
-            initial={'cycle': student_cycle}
+            request.FILES
         )
 
         if form.is_valid():
@@ -131,7 +155,6 @@ def upload_note(request):
                 initial={
                     'branch': branch,
                     'semester': semester,
-                    'cycle': student_cycle,
                 }
             )
 

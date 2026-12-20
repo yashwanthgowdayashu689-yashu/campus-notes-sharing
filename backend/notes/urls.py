@@ -21,5 +21,8 @@ urlpatterns = [
     path('admin-notes/reject/<int:note_id>/', views.reject_note, name='reject_note'),
     path('admin-notes/delete/<int:note_id>/', views.admin_delete_note, name='admin_delete_note'),
 
+
     path('admin-notes/view/<int:note_id>/', views.admin_view_note_file, name='admin_view_note_file'),
+    path('subject-modules/', views.get_subject_modules, name='get_subject_modules'),
+
 ]
