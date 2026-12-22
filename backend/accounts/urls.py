@@ -44,3 +44,9 @@ urlpatterns = [
         name='password_reset_complete'
     ),
 ]
+
+path(
+    'verify-otp/',
+    views.verify_login_otp,
+    name='verify_login_otp'
+),

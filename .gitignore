@@ -26,3 +26,8 @@ backend/*cleanup*.json
 # Subject catalogue backups
 backend/notes/data/*.backup
 backend/notes/data/*.before_recovery
+.vercel
+
+# Environment files
+.env.*
+!.env.example

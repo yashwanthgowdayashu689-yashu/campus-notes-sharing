@@ -38,9 +38,16 @@ render_host = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
 if render_host:
     ALLOWED_HOSTS.append(render_host)
 
+# Cloudflare Tunnel
+ALLOWED_HOSTS.append('.trycloudflare.com')
+
 CSRF_TRUSTED_ORIGINS = [
     f'https://{render_host}'
 ] if render_host else []
+
+CSRF_TRUSTED_ORIGINS.append(
+    'https://*.trycloudflare.com'
+)
 
 
 # Application definition
@@ -160,6 +167,7 @@ STORAGES = {
     },
 }
 
+
 # Uploaded student notes
 MEDIA_URL = '/media/'
 
@@ -192,3 +200,11 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 # Default primary key
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+from dotenv import load_dotenv
+import os
+
+load_dotenv(BASE_DIR / ".env")
+
+MSG91_AUTH_KEY = os.getenv("MSG91_AUTH_KEY")
+MSG91_TEMPLATE_ID = os.getenv("MSG91_TEMPLATE_ID")
