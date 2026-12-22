@@ -45,8 +45,3 @@ urlpatterns = [
     ),
 ]
 
-path(
-    'verify-otp/',
-    views.verify_login_otp,
-    name='verify_login_otp'
-),
