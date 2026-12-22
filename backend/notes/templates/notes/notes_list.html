@@ -1,155 +1,365 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Notes Library</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Notes Library | CAMPUS NOTES PORTAL</title>
 
 <style>
+:root {
+    --wheat: #F5DEB3;
+    --cream: #FFF9F0;
+    --magenta: #C2185B;
+    --magenta-dark: #98134A;
+    --plum: #542344;
+    --text: #382536;
+    --muted: #786879;
+    --white: #FFFFFF;
+    --border: #E9D8E1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial;
-    background-color: #f0f4f8;
+    font-family: Arial, sans-serif;
+    background: var(--cream);
     margin: 0;
-    padding: 20px;
+    padding: 25px 15px;
+    color: var(--text);
 }
 
 .container {
-    width: 80%;
-    margin: auto;
-    background-color: white;
-    padding: 25px;
-    border-radius: 10px;
+    width: 100%;
+    max-width: 1050px;
+    margin: 20px auto;
+    background: var(--white);
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(84, 35, 68, 0.08);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    display: inline-block;
+    background: var(--wheat);
+    color: var(--plum);
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
 h1 {
-    text-align: center;
-    color: #234567;
+    color: var(--plum);
+    font-size: 29px;
+    margin: 17px 0 8px;
 }
 
-.note {
-    border: 1px solid #ccc;
-    padding: 15px;
-    margin: 15px 0;
-    border-radius: 8px;
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
 }
 
-a {
-    color: #234567;
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.actions a {
+    display: inline-block;
     text-decoration: none;
+    padding: 12px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.dashboard {
+    background: var(--plum);
+    color: white;
 }
 
 .upload {
-    display: inline-block;
-    background-color: #234567;
+    background: var(--magenta);
     color: white;
-    padding: 10px 15px;
-    border-radius: 5px;
-    margin-right: 10px;
+}
+
+.actions a:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 25px 0;
+}
+
+.search-heading {
+    color: var(--plum);
+    font-size: 18px;
+    margin-bottom: 15px;
 }
 
 .search-box {
-    margin-top: 20px;
-    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #FFFCFE;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
 }
 
 input, select {
-    padding: 10px;
-    margin: 5px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    flex: 1;
+    min-width: 180px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+    color: var(--text);
+}
+
+input:focus, select:focus {
+    border-color: var(--magenta);
+    box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.10);
 }
 
 button {
-    padding: 10px 15px;
-    background-color: #234567;
+    padding: 12px 20px;
+    background: var(--magenta);
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
     cursor: pointer;
 }
 
 button:hover {
-    background-color: #162f49;
+    background: var(--magenta-dark);
+}
+
+.clear {
+    color: var(--magenta);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px;
+}
+
+.results-heading {
+    color: var(--plum);
+    font-size: 19px;
+    margin: 28px 0 15px;
+}
+
+.note {
+    border: 1px solid var(--border);
+    padding: 22px;
+    margin: 16px 0;
+    border-radius: 12px;
+    background: white;
+    transition: 0.2s;
+}
+
+.note:hover {
+    border-color: var(--magenta);
+    box-shadow: 0 5px 18px rgba(194, 24, 91, 0.07);
+}
+
+.note h2 {
+    color: var(--plum);
+    font-size: 19px;
+    margin: 0 0 15px;
+}
+
+.note p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.note b {
+    color: var(--plum);
 }
 
 .download {
     display: inline-block;
-    background-color: #2563eb;
+    background: var(--magenta);
     color: white;
-    padding: 8px 12px;
-    border-radius: 5px;
+    padding: 11px 17px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 12px;
 }
 
-.dashboard {
-    display: inline-block;
-    background-color: #198754;
-    color: white;
-    padding: 10px 15px;
-    border-radius: 5px;
+.download:hover {
+    background: var(--magenta-dark);
+}
+
+.empty {
+    text-align: center;
+    padding: 40px 15px;
+    color: var(--muted);
+    background: #FFFCFE;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .actions a {
+        flex: 1;
+        text-align: center;
+    }
+
+    .search-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    input, select {
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+    }
 }
 </style>
 </head>
 
 <body>
+
 {% include 'partials/home_button.html' %}
+
 <div class="container">
 
-<h1>Campus Notes Library</h1>
+    <div class="header">
+        <div class="logo">CAMPUS NOTES PORTAL</div>
 
-<a class="dashboard" href="/accounts/dashboard/">Back to Dashboard</a>
+        <h1>Campus Notes Library</h1>
 
-<a class="upload" href="/notes/upload/">Upload New Notes</a>
+        <p class="subtitle">
+            Explore, discover and download study materials shared by students.
+        </p>
+    </div>
 
-<hr>
+    <div class="actions">
+        <a class="dashboard" href="/accounts/dashboard/">
+            Back to Dashboard
+        </a>
 
-<form method="GET" class="search-box">
+        <a class="upload" href="/notes/upload/">
+            + Upload New Notes
+        </a>
+    </div>
 
-<input type="text" name="search"
-placeholder="Search by title or subject"
-value="{{ search }}">
+    <hr class="divider">
 
-<select name="semester">
-<option value="">All Semesters</option>
-<option value="1">Semester 1</option>
-<option value="2">Semester 2</option>
-<option value="3">Semester 3</option>
-<option value="4">Semester 4</option>
-<option value="5">Semester 5</option>
-<option value="6">Semester 6</option>
-<option value="7">Semester 7</option>
-<option value="8">Semester 8</option>
-</select>
+    <h2 class="search-heading">Find Your Study Materials</h2>
 
-<button type="submit">Search</button>
+    <form method="GET" class="search-box">
 
-<a href="/notes/list/">Clear</a>
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by title or subject"
+            value="{{ search }}"
+        >
 
-</form>
+        <select name="semester">
+            <option value="">All Semesters</option>
 
-<hr>
+            {% for item in "12345678" %}
+            <option value="{{ item }}"
+                {% if semester|stringformat:"s" == item %}selected{% endif %}>
+                Semester {{ item }}
+            </option>
+            {% endfor %}
 
-{% for note in notes %}
+        </select>
 
-<div class="note">
+        <button type="submit">Search Notes</button>
 
-<h2>{{ note.title }}</h2>
+        <a class="clear" href="/notes/list/">Clear Filters</a>
 
-<p><b>Subject:</b> {{ note.subject }}</p>
+    </form>
 
-<p><b>Semester:</b> {{ note.semester }}</p>
+    <hr class="divider">
 
-<p><b>Description:</b> {{ note.description }}</p>
+    <h2 class="results-heading">Available Study Materials</h2>
 
-<p><b>Uploaded by:</b> {{ note.uploaded_by }}</p>
+    {% for note in notes %}
 
-<a class="download" href="{{ note.file.url }}" download>Download Notes</a>
+    <div class="note">
 
-</div>
+        <h2>{{ note.title }}</h2>
 
-{% empty %}
+        <p>
+            <b>Subject:</b> {{ note.subject }}
+        </p>
 
-<p>No notes found.</p>
+        <p>
+            <b>Semester:</b> {{ note.semester }}
+        </p>
 
-{% endfor %}
+        <p>
+            <b>Description:</b> {{ note.description|default:"No description provided." }}
+        </p>
+
+        <p>
+            <b>Uploaded by:</b> {{ note.uploaded_by }}
+        </p>
+
+        <a class="download" href="{{ note.file.url }}" download>
+            Download Notes
+        </a>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty">
+        <h3>No Notes Found</h3>
+        <p>
+            No study materials match your search.
+            Try another keyword or semester.
+        </p>
+    </div>
+
+    {% endfor %}
 
 </div>
 

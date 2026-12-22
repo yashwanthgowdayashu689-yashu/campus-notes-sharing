@@ -1,152 +1,351 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Admin Dashboard - RIT Campus Notes Portal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard | CAMPUS NOTES PORTAL</title>
+
 <style>
+:root {
+    --wheat: #F5DEB3;
+    --cream: #FFF9F0;
+    --magenta: #C2185B;
+    --magenta-dark: #98134A;
+    --plum: #542344;
+    --text: #382536;
+    --muted: #786879;
+    --white: #FFFFFF;
+    --border: #E9D8E1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f0f4f8;
+    background: var(--cream);
+    color: var(--text);
 }
+
 header {
-    background: #183b65;
+    background: linear-gradient(120deg, var(--plum), var(--magenta));
     color: white;
-    padding: 22px;
+    padding: 30px 5%;
 }
+
+.brand {
+    display: inline-block;
+    background: var(--wheat);
+    color: var(--plum);
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+header h1 {
+    margin: 5px 0 8px;
+    font-size: 27px;
+}
+
+header p {
+    color: #FCE8F0;
+    font-size: 14px;
+    margin: 0;
+}
+
 .container {
     width: 90%;
-    margin: 30px auto;
+    max-width: 1250px;
+    margin: 30px auto 50px;
 }
+
+.section-title {
+    color: var(--plum);
+    font-size: 21px;
+    margin: 30px 0 18px;
+}
+
 .cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 20px;
+    gap: 18px;
 }
+
 .card {
     background: white;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #ddd;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(84, 35, 68, 0.05);
+    transition: 0.2s;
 }
-.card h2 {
-    color: #183b65;
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: var(--magenta);
 }
+
+.card h2,
+.card h3 {
+    color: var(--plum);
+    font-size: 15px;
+    margin: 0 0 15px;
+}
+
 .card p {
+    color: var(--magenta);
     font-size: 30px;
     font-weight: bold;
+    margin: 0;
 }
-a {
-    display: inline-block;
-    background: #183b65;
-    color: white;
-    padding: 12px 18px;
-    text-decoration: none;
-    border-radius: 5px;
-    margin: 10px 10px 0 0;
+
+.card.stat-card {
+    background: #FFFCFE;
 }
-table {
-    width: 100%;
+
+.management {
     background: white;
-    border-collapse: collapse;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
     margin-top: 25px;
 }
-th, td {
-    padding: 13px;
-    border: 1px solid #ddd;
-    text-align: left;
+
+.management h2 {
+    color: var(--plum);
+    font-size: 20px;
+    margin-top: 0;
 }
-th {
-    background: #183b65;
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.actions a {
+    display: inline-block;
+    background: var(--magenta);
     color: white;
+    padding: 12px 19px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.actions a:hover {
+    background: var(--magenta-dark);
+    transform: translateY(-1px);
+}
+
+.actions a.secondary {
+    background: var(--plum);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-top: 18px;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th {
+    background: var(--plum);
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 13px;
+}
+
+td {
+    padding: 14px 15px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #FFF5F8;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 94%;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .management {
+        padding: 18px;
+    }
+
+    .actions a {
+        flex: 1;
+        text-align: center;
+    }
 }
 </style>
 </head>
+
 <body>
 
+{% include 'partials/home_button.html' %}
+
 <header>
-<h1>RIT ADMIN DASHBOARD</h1>
-<p>Campus Notes Portal Management</p>
+
+    <div class="brand">CAMPUS NOTES PORTAL</div>
+
+    <h1>ADMIN DASHBOARD</h1>
+
+    <p>Student and Study Material Management</p>
+
 </header>
 
 <div class="container">
 
-<div class="cards">
+    <h2 class="section-title">Portal Overview</h2>
 
-<div class="card">
-<h2>Total Students</h2>
-<p>{{ total_students }}</p>
+    <div class="cards">
+
+        <div class="card">
+            <h2>Total Students</h2>
+            <p>{{ total_students }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Total Notes</h2>
+            <p>{{ total_notes }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Pending Notes</h2>
+            <p>{{ pending_notes }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Approved Notes</h2>
+            <p>{{ approved_notes }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Rejected Notes</h2>
+            <p>{{ rejected_notes }}</p>
+        </div>
+
+        <div class="card stat-card">
+            <h3>Total Logins</h3>
+            <p>{{ total_logins }}</p>
+        </div>
+
+        <div class="card stat-card">
+            <h3>Total Logouts</h3>
+            <p>{{ total_logouts }}</p>
+        </div>
+
+        <div class="card stat-card">
+            <h3>Currently Online</h3>
+            <p>{{ online_students }}</p>
+        </div>
+
+    </div>
+
+    <div class="management">
+
+        <h2>Admin Management</h2>
+
+        <div class="actions">
+
+            <a href="{% url 'admin_notes' %}">
+                Manage Notes
+            </a>
+
+            <a href="{% url 'admin_students' %}">
+                Manage Students
+            </a>
+
+            <a class="secondary" href="{% url 'dashboard' %}">
+                Student Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Recent Uploads</h2>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Uploaded By</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for note in recent_notes %}
+
+                <tr>
+
+                    <td>{{ note.title }}</td>
+
+                    <td>{{ note.uploaded_by.full_name }}</td>
+
+                    <td>{{ note.get_status_display }}</td>
+
+                    <td>{{ note.uploaded_at|date:"d-m-Y" }}</td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="4" class="empty">
+                        No notes uploaded yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
 </div>
 
-<div class="card">
-<h2>Total Notes</h2>
-<p>{{ total_notes }}</p>
-</div>
-
-<div class="card">
-<h2>Pending Notes</h2>
-<p>{{ pending_notes }}</p>
-</div>
-
-<div class="card">
-<h2>Approved Notes</h2>
-<p>{{ approved_notes }}</p>
-</div>
-
-<div class="card">
-<h2>Rejected Notes</h2>
-<p>{{ rejected_notes }}</p>
-</div>
-
-
-<div class="stat-card">
-    <h3>Total Logins</h3>
-    <p>{{ total_logins }}</p>
-</div>
-
-<div class="stat-card">
-    <h3>Total Logouts</h3>
-    <p>{{ total_logouts }}</p>
-</div>
-
-<div class="stat-card">
-    <h3>Currently Online</h3>
-    <p>{{ online_students }}</p>
-</div>
-
-</div>
-
-<h2>Admin Management</h2>
-
-<a href="{% url 'admin_notes' %}">Manage Notes</a>
-<a href="{% url 'admin_students' %}">Manage Students</a>
-<a href="{% url 'dashboard' %}">Student Dashboard</a>
-
-<h2>Recent Uploads</h2>
-
-<table>
-<tr>
-<th>Title</th>
-<th>Uploaded By</th>
-<th>Status</th>
-<th>Date</th>
-</tr>
-
-{% for note in recent_notes %}
-<tr>
-<td>{{ note.title }}</td>
-<td>{{ note.uploaded_by.full_name }}</td>
-<td>{{ note.get_status_display }}</td>
-<td>{{ note.uploaded_at|date:"d-m-Y" }}</td>
-</tr>
-{% empty %}
-<tr>
-<td colspan="4">No notes uploaded yet.</td>
-</tr>
-{% endfor %}
-
-</table>
-
-</div>
 </body>
 </html>

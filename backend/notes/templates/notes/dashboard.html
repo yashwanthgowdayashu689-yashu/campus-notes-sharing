@@ -1,139 +1,370 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>RIT Campus Notes Portal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard | CAMPUS NOTES PORTAL</title>
 
 <style>
+:root {
+    --wheat: #F5DEB3;
+    --cream: #FFF9F0;
+    --magenta: #C2185B;
+    --magenta-dark: #98134A;
+    --plum: #542344;
+    --text: #382536;
+    --muted: #786879;
+    --white: #FFFFFF;
+    --border: #E9D8E1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background-color: #f0f4f8;
+    background: var(--cream);
     margin: 0;
+    color: var(--text);
 }
 
 header {
-    background-color: #183b65;
+    background: linear-gradient(120deg, var(--plum), var(--magenta));
     color: white;
-    padding: 25px;
+    padding: 35px 20px;
     text-align: center;
+}
+
+.brand {
+    display: inline-block;
+    background: var(--wheat);
+    color: var(--plum);
+    padding: 8px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+header h1 {
+    font-size: 29px;
+    margin: 5px 0 10px;
+}
+
+header p {
+    color: #FCE8F0;
+    margin: 0;
+    font-size: 14px;
 }
 
 .container {
-    width: 85%;
-    margin: 35px auto;
+    width: 90%;
+    max-width: 1150px;
+    margin: 35px auto 50px;
 }
 
 .welcome {
-    background-color: white;
-    padding: 25px;
-    border-radius: 10px;
+    background: white;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
     margin-bottom: 30px;
+    box-shadow: 0 7px 25px rgba(84, 35, 68, 0.05);
 }
 
-h2 {
-    color: #183b65;
+.welcome h2 {
+    color: var(--plum);
+    font-size: 23px;
+    margin-top: 0;
+}
+
+.welcome-text {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.profile {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.profile-item {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.profile-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.profile-item strong {
+    color: var(--plum);
+    font-size: 14px;
+}
+
+.section-heading {
+    color: var(--plum);
+    font-size: 22px;
+    margin-bottom: 20px;
 }
 
 .options {
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
 }
 
 .card {
-    background-color: white;
-    padding: 30px 20px;
-    border-radius: 10px;
-    flex: 1;
-    min-width: 200px;
+    background: white;
+    padding: 28px 23px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
     text-align: center;
-    box-shadow: 0 0 8px #ccc;
+    box-shadow: 0 7px 25px rgba(84, 35, 68, 0.05);
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--magenta);
+    box-shadow: 0 12px 28px rgba(194, 24, 91, 0.10);
+}
+
+.card-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 17px;
+    border-radius: 15px;
+    background: #FFF0F5;
+    color: var(--magenta);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
 }
 
 .card h2 {
-    font-size: 21px;
+    color: var(--plum);
+    font-size: 19px;
+    margin: 10px 0;
 }
 
 .card p {
-    color: #555;
-    line-height: 1.5;
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 13px;
+    min-height: 60px;
 }
 
 .card a {
     display: inline-block;
-    background-color: #183b65;
+    background: var(--magenta);
     color: white;
     text-decoration: none;
     padding: 12px 20px;
-    border-radius: 5px;
-    margin-top: 15px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
 }
 
 .card a:hover {
-    background-color: #285b91;
+    background: var(--magenta-dark);
+}
+
+.logout-area {
+    text-align: center;
+    margin: 35px 0;
 }
 
 .logout {
-    display: block;
-    text-align: center;
-    margin: 35px;
-    color: #183b65;
+    display: inline-block;
+    text-decoration: none;
+    color: var(--magenta);
+    border: 1px solid var(--magenta);
+    padding: 11px 25px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.logout:hover {
+    background: var(--magenta);
+    color: white;
 }
 
 footer {
-    background-color: #183b65;
+    background: var(--plum);
     color: white;
     text-align: center;
-    padding: 15px;
+    padding: 19px;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 0;
+    color: #FCE8F0;
+}
+
+@media (max-width: 800px) {
+    .options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profile {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .container {
+        width: 94%;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .options {
+        grid-template-columns: 1fr;
+    }
+
+    .profile {
+        grid-template-columns: 1fr;
+    }
+
+    .card p {
+        min-height: auto;
+    }
+
+    .welcome {
+        padding: 20px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+{% include 'partials/home_button.html' %}
+
 <header>
-<h1>RIT CAMPUS NOTES PORTAL</h1>
-<p>Your Engineering Study Materials Hub</p>
+
+    <div class="brand">CAMPUS NOTES PORTAL</div>
+
+    <h1>Welcome to Your Dashboard</h1>
+
+    <p>Your Engineering Study Materials Hub</p>
+
 </header>
 
 <div class="container">
 
-<div class="welcome">
-<h2>Welcome, {{ request.user.full_name }}!</h2>
-<p>USN: {{ request.user.usn }}</p>
-<p>Branch: {{ request.user.get_branch_display }}</p>
-<p>Semester: {{ request.user.semester }}</p>
-<p>Access your engineering study materials from one place.</p>
-</div>
+    <div class="welcome">
 
-<div class="options">
+        <h2>Welcome, {{ request.user.full_name }}!</h2>
 
-<div class="card">
-<h2>Explore Notes</h2>
-<p>Browse subjects and labs by syllabus, engineering branch and semester.</p>
-<a href="/notes/explore/">Explore Now</a>
-</div>
+        <p class="welcome-text">
+            Access your engineering study materials, explore subjects
+            and share useful notes with fellow students.
+        </p>
 
-<div class="card">
-<h2>Upload Notes</h2>
-<p>Share your study materials with other students.</p>
-<a href="/notes/upload/">Upload Now</a>
-</div>
+        <div class="profile">
 
-<div class="card">
-<h2>My Uploaded Notes</h2>
-<p>View your uploaded notes and check their approval status.</p>
-<a href="/notes/my-notes/">View My Notes</a>
-</div>
+            <div class="profile-item">
+                <span>USN</span>
+                <strong>{{ request.user.usn }}</strong>
+            </div>
 
-</div>
+            <div class="profile-item">
+                <span>Branch</span>
+                <strong>{{ request.user.get_branch_display }}</strong>
+            </div>
 
-<a class="logout" href="/accounts/logout/">Logout</a>
+            <div class="profile-item">
+                <span>Semester</span>
+                <strong>{{ request.user.semester }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <h2 class="section-heading">Your Study Portal</h2>
+
+    <div class="options">
+
+        <div class="card">
+
+            <div class="card-icon">📚</div>
+
+            <h2>Explore Notes</h2>
+
+            <p>
+                Browse subjects and study materials by syllabus,
+                engineering branch and semester.
+            </p>
+
+            <a href="/notes/explore/">Explore Now</a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">📤</div>
+
+            <h2>Upload Notes</h2>
+
+            <p>
+                Share your notes, assignments and study materials
+                with fellow students.
+            </p>
+
+            <a href="/notes/upload/">Upload Now</a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">📁</div>
+
+            <h2>My Uploaded Notes</h2>
+
+            <p>
+                View your uploaded study materials and track
+                their approval status.
+            </p>
+
+            <a href="/notes/my-notes/">View My Notes</a>
+
+        </div>
+
+    </div>
+
+    <div class="logout-area">
+
+        <a class="logout" href="/accounts/logout/">Logout</a>
+
+    </div>
 
 </div>
 
 <footer>
-<p>RIT Campus Notes Portal | Rajeev Institute of Technology, Hassan</p>
+    <p>CAMPUS NOTES PORTAL | Engineering Study Materials Hub</p>
 </footer>
 
 </body>

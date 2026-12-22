@@ -1,61 +1,217 @@
-k
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Subject Notes - RIT Campus Notes Portal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Subject Notes | CAMPUS NOTES PORTAL</title>
 
 <style>
+:root {
+    --wheat: #F5DEB3;
+    --cream: #FFF9F0;
+    --magenta: #C2185B;
+    --magenta-dark: #98134A;
+    --plum: #542344;
+    --text: #382536;
+    --muted: #786879;
+    --white: #FFFFFF;
+    --border: #E9D8E1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background-color: #f0f4f8;
+    background: var(--cream);
     margin: 0;
+    color: var(--text);
 }
 
 header {
-    background-color: #183b65;
+    background: linear-gradient(120deg, var(--plum), var(--magenta));
     color: white;
-    padding: 22px;
+    padding: 38px 20px;
     text-align: center;
 }
 
+header h1 {
+    margin: 0 0 10px;
+    font-size: 29px;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin: 0;
+    color: #FCE8F0;
+    font-size: 14px;
+}
+
+.brand {
+    display: inline-block;
+    background: var(--wheat);
+    color: var(--plum);
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
 .container {
-    width: 85%;
-    margin: 30px auto;
+    width: 90%;
+    max-width: 1050px;
+    margin: 30px auto 50px;
 }
 
-.subject-info, .module-card {
-    background-color: white;
+.subject-info,
+.module-card {
+    background: var(--white);
     padding: 25px;
-    border-radius: 10px;
+    border-radius: 14px;
     margin-bottom: 25px;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 20px rgba(84, 35, 68, 0.05);
 }
 
-h2, h3 {
-    color: #183b65;
+.subject-info h2 {
+    color: var(--plum);
+    font-size: 23px;
+    margin-top: 0;
+    overflow-wrap: anywhere;
+}
+
+.subject-info p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 8px 0;
+}
+
+.subject-info b {
+    color: var(--plum);
+}
+
+.section-heading {
+    color: var(--plum);
+    font-size: 22px;
+    margin: 30px 0 18px;
+}
+
+.module-card h2 {
+    color: var(--plum);
+    font-size: 19px;
+    margin-top: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
 }
 
 .note-card {
-    background-color: #f0f4f8;
-    padding: 18px;
+    background: #FFFCFE;
+    padding: 20px;
     margin: 15px 0;
-    border-left: 5px solid #2563eb;
-    border-radius: 5px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--magenta);
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.note-card:hover {
+    border-color: var(--magenta);
+    box-shadow: 0 5px 15px rgba(194, 24, 91, 0.07);
+}
+
+.note-card h3 {
+    color: var(--plum);
+    font-size: 17px;
+    margin: 0 0 12px;
+}
+
+.note-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.note-card b {
+    color: var(--plum);
 }
 
 .download {
     display: inline-block;
-    background-color: #183b65;
+    background: var(--magenta);
     color: white;
-    padding: 10px 18px;
+    padding: 11px 17px;
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 8px;
+    transition: 0.2s;
 }
 
-.back {
-    display: block;
-    text-align: center;
-    margin: 25px;
-    color: #183b65;
+.download:hover {
+    background: var(--magenta-dark);
+    transform: translateY(-1px);
+}
+
+.empty-message {
+    color: var(--muted);
+    font-size: 14px;
+    background: #FFF9F0;
+    border: 1px dashed var(--border);
+    border-radius: 9px;
+    padding: 18px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 35px 0;
+}
+
+.navigation a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--plum);
+    border: 1px solid var(--border);
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.navigation a:hover {
+    background: var(--wheat);
+    border-color: var(--wheat);
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 94%;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .subject-info,
+    .module-card {
+        padding: 19px;
+    }
+
+    .navigation a {
+        flex: 1;
+        text-align: center;
+    }
 }
 </style>
 </head>
@@ -65,93 +221,110 @@ h2, h3 {
 {% include 'partials/home_button.html' %}
 
 <header>
-<h1>SUBJECT NOTES</h1>
-<p>RIT Campus Notes Portal</p>
+    <div class="brand">CAMPUS NOTES PORTAL</div>
+    <h1>SUBJECT NOTES</h1>
+    <p>Explore module-wise study materials</p>
 </header>
 
 <div class="container">
 
-<div class="subject-info">
+    <div class="subject-info">
 
-<h2>{{ subject.code }} - {{ subject.name }}</h2>
+        <h2>{{ subject.code }} - {{ subject.name }}</h2>
 
-<p><b>Branch:</b> {{ subject.branch }}</p>
-<p><b>Semester:</b> {{ subject.semester }}</p>
-<p><b>Type:</b> {{ subject.get_subject_type_display }}</p>
+        <p><b>Branch:</b> {{ subject.branch }}</p>
 
-</div>
+        <p><b>Semester:</b> {{ subject.semester }}</p>
 
-<h2>Subject Modules</h2>
+        <p><b>Subject Type:</b> {{ subject.get_subject_type_display }}</p>
 
-{% for module in modules %}
+    </div>
 
-<div class="module-card">
+    <h2 class="section-heading">Subject Modules</h2>
 
-<h2>{{ module.title|default:"Module" }}</h2>
+    {% for module in modules %}
 
-{% for note in module.notes.all %}
+    <div class="module-card">
 
-{% if note.status == 'approved' %}
+        <h2>{{ module.title|default:"Module" }}</h2>
 
-<div class="note-card">
+        {% for note in module.notes.all %}
 
-<h3>{{ note.title }}</h3>
+            {% if note.status == 'approved' %}
 
-<p>{{ note.description }}</p>
+            <div class="note-card">
 
-<p><b>Uploaded by:</b> {{ note.uploaded_by.full_name }}</p>
+                <h3>{{ note.title }}</h3>
 
-<a class="download" href="{{ note.file.url }}" download>
-Download Notes
-</a>
+                <p>{{ note.description|default:"No description provided." }}</p>
 
-</div>
+                <p>
+                    <b>Uploaded by:</b>
+                    {{ note.uploaded_by.full_name }}
+                </p>
 
-{% endif %}
+                <a class="download" href="{{ note.file.url }}" download>
+                    Download Notes
+                </a>
 
-{% empty %}
+            </div>
 
-<p>No notes uploaded in this module yet.</p>
+            {% endif %}
 
-{% endfor %}
+        {% empty %}
 
-</div>
+            <p class="empty-message">
+                No notes uploaded in this module yet.
+            </p>
 
-{% empty %}
+        {% endfor %}
 
-<p>No modules available for this subject.</p>
+    </div>
 
-{% endfor %}
+    {% empty %}
 
-{% if unassigned_notes %}
+        <p class="empty-message">
+            No modules available for this subject.
+        </p>
 
-<h2>Previously Uploaded Notes</h2>
+    {% endfor %}
 
-{% for note in unassigned_notes %}
+    {% if unassigned_notes %}
 
-<div class="note-card">
+    <h2 class="section-heading">Previously Uploaded Notes</h2>
 
-<h3>{{ note.title }}</h3>
+        {% for note in unassigned_notes %}
 
-<p>{{ note.description }}</p>
+        <div class="note-card">
 
-<p><b>Uploaded by:</b> {{ note.uploaded_by.full_name }}</p>
+            <h3>{{ note.title }}</h3>
 
-<a class="download" href="{{ note.file.url }}" download>
-Download Notes
-</a>
+            <p>{{ note.description|default:"No description provided." }}</p>
 
-</div>
+            <p>
+                <b>Uploaded by:</b>
+                {{ note.uploaded_by.full_name }}
+            </p>
 
-{% endfor %}
+            <a class="download" href="{{ note.file.url }}" download>
+                Download Notes
+            </a>
 
-{% endif %}
+        </div>
 
-<a class="back" href="/notes/explore/">Back to Explore Notes</a>
-<a class="back" href="/accounts/dashboard/">Back to Dashboard</a>
+        {% endfor %}
+
+    {% endif %}
+
+    <div class="navigation">
+
+        <a href="/notes/explore/">Back to Explore Notes</a>
+
+        <a href="/accounts/dashboard/">Back to Dashboard</a>
+
+    </div>
 
 </div>
 
 </body>
 </html>
-

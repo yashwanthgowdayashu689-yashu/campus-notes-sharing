@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Notes Portal</title>
+
+    <style>
+        :root {
+            --wheat: #F5DEB3;
+            --cream: #FFFAF1;
+            --magenta: #C02B78;
+            --plum: #29172F;
+            --text: #453548;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 22px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--plum);
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .logo {
+            background: var(--plum);
+            color: var(--wheat);
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 13px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .login-btn {
+            border: 1px solid var(--magenta);
+            color: var(--magenta);
+        }
+
+        .register-btn {
+            background: var(--magenta);
+            color: white;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .tag {
+            background: var(--wheat);
+            color: var(--plum);
+            display: inline-block;
+            padding: 10px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(42px, 6vw, 68px);
+            line-height: 1.12;
+            color: var(--plum);
+            margin: 25px 0;
+        }
+
+        h1 span {
+            color: var(--magenta);
+        }
+
+        .description {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #756879;
+            max-width: 520px;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .illustration {
+            min-height: 390px;
+            border-radius: 30px;
+            background: linear-gradient(
+                135deg,
+                var(--wheat),
+                #F1C5D9,
+                var(--magenta)
+            );
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .books {
+            width: 85%;
+            transform: rotate(-5deg);
+        }
+
+        .book {
+            padding: 27px;
+            margin: 15px 0;
+            border-radius: 15px;
+            box-shadow: 0 12px 25px #29172F30;
+        }
+
+        .book:nth-child(1) {
+            background: var(--plum);
+            color: white;
+            margin-left: 35px;
+        }
+
+        .book:nth-child(2) {
+            background: var(--magenta);
+            color: white;
+            margin-right: 25px;
+        }
+
+        .book:nth-child(3) {
+            background: var(--cream);
+            color: var(--plum);
+        }
+
+        .book small {
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .book h2 {
+            margin-top: 13px;
+        }
+
+        .features {
+            max-width: 1150px;
+            margin: 50px auto 75px;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature {
+            background: white;
+            border: 1px solid #F0E1E9;
+            border-radius: 18px;
+            padding: 27px;
+        }
+
+        .feature-icon {
+            background: #F8E8EF;
+            color: var(--magenta);
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+        }
+
+        .feature h3 {
+            color: var(--plum);
+            margin: 17px 0 10px;
+        }
+
+        .feature p {
+            color: #817582;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #F0E1E9;
+            color: #817582;
+        }
+
+        @media(max-width: 750px) {
+            .hero {
+                grid-template-columns: 1fr;
+                margin-top: 15px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .illustration {
+                min-height: 300px;
+            }
+
+            nav {
+                padding: 15px;
+            }
+
+            .brand {
+                font-size: 14px;
+            }
+
+            .btn {
+                padding: 11px 13px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">
+        <div class="logo">✦</div>
+        <span>CAMPUS NOTES<br>PORTAL</span>
+    </div>
+
+    <div class="nav-buttons">
+        <a href="{% url 'login' %}" class="btn login-btn">
+            Login
+        </a>
+
+        <a href="{% url 'register' %}" class="btn register-btn">
+            Register
+        </a>
+    </div>
+</nav>
+
+<main>
+
+    <section class="hero">
+
+        <div>
+            <span class="tag">YOUR ACADEMIC SPACE</span>
+
+            <h1>
+                Good Notes.<br>
+                <span>Better Learning.</span>
+            </h1>
+
+            <p class="description">
+                Discover, share and organise study materials
+                with your campus community. Find useful notes,
+                contribute your own and make every semester
+                easier.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{% url 'register' %}"
+                   class="btn register-btn">
+                    Create Account →
+                </a>
+
+                <a href="{% url 'login' %}"
+                   class="btn login-btn">
+                    Already Registered?
+                </a>
+
+            </div>
+        </div>
+
+        <div class="illustration">
+
+            <div class="books">
+
+                <div class="book">
+                    <small>STUDY • SHARE • GROW</small>
+                    <h2>Campus Notes</h2>
+                </div>
+
+                <div class="book">
+                    <small>YOUR KNOWLEDGE HUB</small>
+                    <h2>Explore Resources</h2>
+                </div>
+
+                <div class="book">
+                    <small>LEARN TOGETHER</small>
+                    <h2>One Campus. Many Ideas.</h2>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="features">
+
+        <div class="feature">
+            <div class="feature-icon">▤</div>
+            <h3>Explore Study Notes</h3>
+            <p>
+                Browse study materials by branch,
+                semester and subject.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">↥</div>
+            <h3>Share Your Notes</h3>
+            <p>
+                Upload useful resources and help
+                fellow students learn.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">▣</div>
+            <h3>Stay Organised</h3>
+            <p>
+                Manage your uploads and access
+                learning materials in one place.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 CAMPUS NOTES PORTAL.
+    Learn. Share. Grow.
+</footer>
+
+</body>
+</html>

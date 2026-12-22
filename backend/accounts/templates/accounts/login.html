@@ -1,107 +1,323 @@
-
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Student Login - RIT Campus Notes</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Campus Notes Portal</title>
+
     <style>
+        :root {
+            --wheat: #F5DEB3;
+            --cream: #FFFAF1;
+            --magenta: #C02B78;
+            --plum: #29172F;
+            --text: #514353;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial;
-            background: #eef2f7;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
             margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
         }
 
-        .container {
+        .wrapper {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 580px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             background: white;
-            padding: 35px;
-            width: 350px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(41, 23, 47, 0.12);
         }
 
-        h2 {
-            text-align: center;
-            color: #1e3a8a;
+        .left-panel {
+    background-image:
+        linear-gradient(
+            rgba(41, 23, 47, 0.08),
+            rgba(41, 23, 47, 0.08)
+        ),
+        url("{% static 'accounts/images/student-macbook.png' %}");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 580px;
+    padding: 0;
+}
+        .brand {
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--wheat);
+            margin-bottom: 55px;
+        }
+
+        .left-panel h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .left-panel h1 span {
+            color: var(--wheat);
+        }
+
+        .left-panel p {
+            color: #D8C9DA;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .decoration {
+            margin-top: 45px;
+            padding: 20px;
+            background: #FFFFFF12;
+            border: 1px solid #FFFFFF25;
+            border-radius: 15px;
+        }
+
+        .decoration h3 {
+            color: var(--wheat);
+            margin-top: 0;
+        }
+
+        .right-panel {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .home {
+            text-decoration: none;
+            color: var(--magenta);
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .right-panel h2 {
+            color: var(--plum);
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #918493;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            color: var(--plum);
+            font-weight: bold;
+            font-size: 13px;
+            margin: 18px 0 8px;
         }
 
         input {
             width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 6px;
+            padding: 14px;
+            border: 1px solid #E7DCE5;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
         }
 
-        button {
-            width: 100%;
-            padding: 12px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-
-        button:hover {
-            background: #1d4ed8;
+        input:focus {
+            border-color: var(--magenta);
+            box-shadow: 0 0 0 3px #C02B7818;
         }
 
         .forgot {
             text-align: right;
-            margin: 12px 0;
+            margin: 15px 0 22px;
         }
 
-        .forgot a, .register a {
-            color: #2563eb;
+        .forgot a {
+            color: var(--magenta);
             text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--magenta);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #A51E65;
+            transform: translateY(-2px);
         }
 
         .register {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #817582;
+        }
+
+        .register a {
+            color: var(--magenta);
+            font-weight: bold;
+            text-decoration: none;
         }
 
         .message {
-            text-align: center;
-            color: red;
+            background: #FCE7EF;
+            color: #A51E65;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        @media(max-width: 750px) {
+            .wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                padding: 35px 25px;
+            }
+
+            .left-panel h1 {
+                font-size: 32px;
+            }
+
+            .brand {
+                margin-bottom: 25px;
+            }
+
+            .decoration {
+                display: none;
+            }
+
+            .right-panel {
+                padding: 35px 25px;
+            }
         }
     </style>
 </head>
+
 <body>
-{% include 'partials/home_button.html' %}
-<div class="container">
 
-    <h2>Student Login</h2>
+<div class="wrapper">
+<section class="left-panel" aria-label="Student studying with an Apple MacBook">
 
-    {% if messages %}
-        {% for message in messages %}
-            <p class="message">{{ message }}</p>
-        {% endfor %}
-    {% endif %}
+    
 
-    <form method="POST">
-        {% csrf_token %}
-
-        <input type="text" name="identifier" placeholder="Email" required>
-
-        <input type="password" name="password" placeholder="Password" required>
-
-        <div class="forgot">
-            <a href="{% url 'password_reset' %}">Forgot Password?</a>
+        <div class="brand">
+            ✦ CAMPUS NOTES PORTAL
         </div>
 
-        <button type="submit">Login</button>
-    </form>
+        <h1>
+            Welcome<br>
+            <span>Back!</span>
+        </h1>
 
-    <div class="register">
-        Don't have an account?
-        <a href="{% url 'register' %}">Register</a>
-    </div>
+        <p>
+            Your learning journey continues here.
+            Access your study materials, explore notes
+            and share knowledge with fellow students.
+        </p>
+
+        <div class="decoration">
+            <h3>Learn. Share. Grow.</h3>
+            <p>
+                Everything you need for a better
+                academic experience, in one place.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="right-panel">
+
+        <a href="{% url 'home' %}" class="home">
+            ← Back to Home
+        </a>
+
+        <h2>Sign In</h2>
+
+        <p class="subtitle">
+            Enter your account details to continue.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Email or USN</label>
+
+            <input
+                type="text"
+                name="identifier"
+                placeholder="Enter your email or USN"
+                required
+                autocomplete="username"
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+                autocomplete="current-password"
+            >
+
+            <div class="forgot">
+                <a href="{% url 'password_reset' %}">
+                    Forgot Password?
+                </a>
+            </div>
+
+            <button type="submit">
+                Login to Your Account →
+            </button>
+
+        </form>
+
+        <div class="register">
+            Don't have an account?
+            <a href="{% url 'register' %}">
+                Create Account
+            </a>
+        </div>
+
+    </section>
 
 </div>
 

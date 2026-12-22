@@ -1,108 +1,301 @@
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration</title>
+    <title>Register | Campus Notes Portal</title>
 
     <style>
+        :root {
+            --wheat: #F5DEB3;
+            --cream: #FFFAF1;
+            --magenta: #C02B78;
+            --plum: #29172F;
+            --text: #514353;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
             margin: 0;
-            padding: 30px;
-        }
-
-        .container {
-            max-width: 480px;
-            margin: auto;
-            background: white;
+            min-height: 100vh;
             padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
-        h2 {
+        .wrapper {
+            width: 100%;
+            max-width: 1100px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(41,23,47,.12);
+        }
+
+        .left-panel {
+            min-height: 700px;
+            background:
+                linear-gradient(rgba(41,23,47,.08), rgba(41,23,47,.08)),
+                url("{% static 'accounts/images/student-macbook.png' %}");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .right-panel {
+            padding: 40px 45px;
+            background: var(--cream);
+        }
+
+        .home {
+            display: inline-block;
+            margin-bottom: 22px;
+            color: var(--magenta);
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        h1 {
             text-align: center;
-            color: #1e293b;
+            color: var(--plum);
+            font-size: 31px;
+            margin: 5px 0 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #918493;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .heading-line {
+            width: 65px;
+            height: 4px;
+            background: var(--magenta);
+            border-radius: 5px;
+            margin: 0 auto 22px;
+        }
+
+        .form-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 16px;
+        }
+
+        .field {
+            min-width: 0;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
         }
 
         label {
             display: block;
-            margin-top: 14px;
+            color: var(--plum);
+            font-size: 13px;
             font-weight: bold;
+            margin-bottom: 7px;
         }
 
-        input, select {
+        input, select, textarea {
             width: 100%;
-            padding: 11px;
-            margin-top: 6px;
-            box-sizing: border-box;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #E7DCE5;
+            border-radius: 9px;
+            background: white;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--magenta);
+            box-shadow: 0 0 0 3px #C02B7818;
+        }
+
+        .helptext {
+            display: block;
+            color: #918493;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .error {
+            color: #B42345;
+            font-size: 12px;
+            margin: 5px 0 0;
+        }
+
+        .non-field-errors {
+            color: #B42345;
+            background: #FCE7EF;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .cycle-field {
+            display: none;
         }
 
         button {
             width: 100%;
-            padding: 12px;
-            margin-top: 22px;
-            background: #2563eb;
+            padding: 15px;
+            margin-top: 24px;
+            background: var(--magenta);
             color: white;
-            border: none;
-            border-radius: 6px;
+            border: 0;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: bold;
             cursor: pointer;
+            transition: .2s;
         }
 
         button:hover {
-            background: #1d4ed8;
+            background: #A51E65;
+            transform: translateY(-2px);
         }
 
-        .error {
-            color: #dc2626;
+        .login-link {
+            text-align: center;
+            color: #817582;
             font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .login-link a {
+            color: var(--magenta);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media(max-width: 750px) {
+            body {
+                padding: 12px;
+            }
+
+            .wrapper {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .left-panel {
+                min-height: 230px;
+                background-position: center 40%;
+            }
+
+            .right-panel {
+                padding: 28px 22px;
+            }
+        }
+
+        @media(max-width: 430px) {
+            .form-fields {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
         }
     </style>
 </head>
 
 <body>
-{% include 'partials/home_button.html' %}
-<div class="container">
 
-    <h2>Student Registration</h2>
+<div class="wrapper">
 
-    {% if messages %}
-        {% for message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endif %}
+    <section class="left-panel"
+        aria-label="Student studying with an Apple MacBook">
+    </section>
 
-    <form method="POST">
-        {% csrf_token %}
+    <section class="right-panel">
 
-        {{ form.non_field_errors }}
+        <a href="{% url 'home' %}" class="home">
+            ← Back to Home
+        </a>
 
-        {% for field in form %}
-            <div
-                id="{{ field.name }}-container"
-                {% if field.name == 'cycle' %}
-                    style="display: none;"
-                {% endif %}
-            >
-                <label for="{{ field.id_for_label }}">
-                    {{ field.label }}
-                </label>
+        <h1>Create Account</h1>
 
-                {{ field }}
+        <p class="subtitle">
+            Join Campus Notes Portal and start learning together.
+        </p>
 
-                {% for error in field.errors %}
-                    <p class="error">{{ error }}</p>
+        <div class="heading-line"></div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="non-field-errors">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="non-field-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-fields">
+
+                {% for field in form %}
+
+                    <div class="field
+                        {% if field.name == 'cycle' %}cycle-field{% endif %}
+                        {% if field.name == 'full_name' or field.name == 'email' %}full{% endif %}"
+                        id="{{ field.name }}-container">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <span class="helptext">
+                                {{ field.help_text|safe }}
+                            </span>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <p class="error">{{ error }}</p>
+                        {% endfor %}
+
+                    </div>
+
                 {% endfor %}
-            </div>
-        {% endfor %}
 
-        <button type="submit">Create Account</button>
-    </form>
+            </div>
+
+            <button type="submit">
+                Create My Account →
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login Now</a>
+        </div>
+
+    </section>
 
 </div>
 
@@ -112,6 +305,10 @@
     const cycleDropdown = document.getElementById('id_cycle');
 
     function updateCycleField() {
+        if (!semesterDropdown || !cycleContainer || !cycleDropdown) {
+            return;
+        }
+
         const semester = semesterDropdown.value;
 
         if (semester === '1' || semester === '2') {
@@ -124,10 +321,10 @@
         }
     }
 
-    semesterDropdown.addEventListener('change', updateCycleField);
-
-    // Run once when the page loads
-    updateCycleField();
+    if (semesterDropdown) {
+        semesterDropdown.addEventListener('change', updateCycleField);
+        updateCycleField();
+    }
 </script>
 
 </body>

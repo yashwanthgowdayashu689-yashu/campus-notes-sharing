@@ -120,7 +120,7 @@ def get_subject_modules(request):
 def upload_note(request):
 
     branch_code = getattr(request.user, 'branch', '')
-    student_branch = BRANCH_NAMES.get(branch_code, '')
+    student_branch = BRANCH_NAMES.get(branch_code, branch_code)
     student_cycle = getattr(request.user, 'cycle', '').strip().title()
 
     initial_data = {

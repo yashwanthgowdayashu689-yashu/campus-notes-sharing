@@ -1,59 +1,224 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Upload Study Notes</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Upload Notes | CAMPUS NOTES PORTAL</title>
 
 <style>
-body {
-    font-family: Arial;
-    background-color: #f0f4f8;
-    margin: 0;
-    padding: 0;
+:root {
+    --wheat: #F5DEB3;
+    --cream: #FFF9F0;
+    --magenta: #C2185B;
+    --magenta-dark: #98134A;
+    --plum: #542344;
+    --text: #382536;
+    --muted: #786879;
+    --white: #FFFFFF;
+    --border: #E9D8E1;
 }
 
-.container {
-    width: 450px;
-    max-width: 90%;
-    margin: 50px auto;
-    background-color: white;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px gray;
-}
-
-h1, h2 {
-    text-align: center;
-    color: #234567;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 10px;
-    margin-top: 8px;
-    margin-bottom: 15px;
+* {
     box-sizing: border-box;
 }
 
-button {
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.container {
+    width: 620px;
+    max-width: 94%;
+    margin: 35px auto 60px;
+    padding: 35px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(84, 35, 68, 0.09);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    display: inline-block;
+    background: var(--wheat);
+    color: var(--plum);
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: var(--plum);
+    font-size: 29px;
+    margin: 5px 0 10px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.section-title {
+    color: var(--plum);
+    font-size: 19px;
+    margin: 25px 0 20px;
+}
+
+.step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: var(--magenta);
+    color: white;
+    font-size: 13px;
+    margin-right: 8px;
+}
+
+label {
+    display: block;
+    color: var(--plum);
+    font-weight: bold;
+    font-size: 14px;
+    margin: 16px 0 7px;
+}
+
+input,
+select,
+textarea {
     width: 100%;
-    padding: 12px;
-    background-color: #234567;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #FFFCFE;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 8px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--magenta);
+    box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.10);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+input[type="file"] {
+    background: var(--cream);
+    padding: 13px;
+}
+
+.primary-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: var(--magenta);
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
+    transition: 0.2s;
 }
 
-button:hover {
-    background-color: #123047;
+.primary-btn:hover {
+    background: var(--magenta-dark);
+    transform: translateY(-1px);
 }
 
-a {
-    display: block;
+.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 30px 0;
+}
+
+.info {
+    background: #FFF5E3;
+    border-left: 4px solid var(--wheat);
+    border-radius: 7px;
+    padding: 13px;
+    color: var(--plum);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 18px 0;
+}
+
+.error-message {
+    background: #FFF0F2;
+    color: #A0183D;
+    border: 1px solid #F2C7D1;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+.errorlist {
+    color: #B42345;
+    font-size: 13px;
+    padding-left: 20px;
+}
+
+.navigation {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.navigation a {
+    flex: 1;
+    min-width: 150px;
+    text-decoration: none;
     text-align: center;
-    margin-top: 20px;
-    color: #234567;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--plum);
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.navigation a:hover {
+    background: var(--wheat);
+    border-color: var(--wheat);
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 23px 18px;
+        margin-top: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
 }
 </style>
 </head>
@@ -64,96 +229,121 @@ a {
 
 <div class="container">
 
-<h1>Upload Study Notes</h1>
+    <div class="header">
+        <div class="logo">CAMPUS NOTES PORTAL</div>
+        <h1>Upload Your Notes</h1>
+        <div class="subtitle">
+            Share your study materials and help fellow students learn better.
+        </div>
+    </div>
 
-<h2>Step 1: Select Branch and Semester</h2>
+    <h2 class="section-title">
+        <span class="step">1</span>
+        Select Branch and Semester
+    </h2>
 
-<form method="GET">
+    <div class="info">
+        Choose your branch and semester to view the available subjects.
+    </div>
 
-<label>Select Branch</label>
+    <form method="GET">
 
-<select name="branch" required>
-<option value="">Select Branch</option>
+        <label for="branch">Select Branch</label>
 
-{% for value, label in branches %}
-<option value="{{ value }}" {% if branch == value %}selected{% endif %}>
-{{ label }}
-</option>
-{% endfor %}
+        <select name="branch" id="branch" required>
+            <option value="">Select Branch</option>
 
-</select>
+            {% for value, label in branches %}
+            <option value="{{ value }}" {% if branch == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+            {% endfor %}
+        </select>
 
-<label>Select Semester</label>
+        <label for="semester">Select Semester</label>
 
-<select name="semester" required>
-<option value="">Select Semester</option>
+        <select name="semester" id="semester" required>
+            <option value="">Select Semester</option>
 
-{% for item in semesters %}
-<option value="{{ item }}" {% if semester == item|stringformat:"s" %}selected{% endif %}>
-Semester {{ item }}
-</option>
-{% endfor %}
+            {% for item in semesters %}
+            <option value="{{ item }}" {% if semester == item|stringformat:"s" %}selected{% endif %}>
+                Semester {{ item }}
+            </option>
+            {% endfor %}
+        </select>
 
-</select>
+        <button type="submit" class="primary-btn">
+            Show Available Subjects
+        </button>
 
-<button type="submit">Show Subjects</button>
+    </form>
 
-</form>
+    {% if branch and semester %}
 
-{% if branch and semester %}
+    <hr class="divider">
 
-<hr>
+    <h2 class="section-title">
+        <span class="step">2</span>
+        Upload Your Study Material
+    </h2>
 
-<h2>Step 2: Upload Your Notes</h2>
+    <div class="info">
+        Fill in the note details, select the subject and module, and attach your study material.
+    </div>
 
-<form method="POST" enctype="multipart/form-data">
+    <form method="POST" enctype="multipart/form-data">
 
-{% csrf_token %}
+        {% csrf_token %}
 
-{{ form.title.label_tag }}
-{{ form.title }}
+        {{ form.non_field_errors }}
 
-{{ form.subject_catalog.label_tag }}
-{{ form.subject_catalog }}
+        {{ form.title.label_tag }}
+        {{ form.title }}
+        {{ form.title.errors }}
 
-<label for="id_module">Select Module</label>
+        {{ form.subject_catalog.label_tag }}
+        {{ form.subject_catalog }}
+        {{ form.subject_catalog.errors }}
 
-<select name="module" id="id_module" required>
-<option value="">Select Subject First</option>
-</select>
+        <label for="id_module">Select Module</label>
 
-{{ form.description.label_tag }}
-{{ form.description }}
+        <select name="module" id="id_module" required>
+            <option value="">Select Subject First</option>
+        </select>
 
-{{ form.file.label_tag }}
-{{ form.file }}
+        {{ form.description.label_tag }}
+        {{ form.description }}
+        {{ form.description.errors }}
 
-{% if form.file.errors %}
-    <p style="color:red;">
+        {{ form.file.label_tag }}
+        {{ form.file }}
         {{ form.file.errors }}
-    </p>
-{% endif %}
 
-{% if form.errors %}
-    <p style="color:red;">Please correct the errors below.</p>
-{% endif %}
+        {% if form.errors %}
+        <div class="error-message">
+            Please correct the errors above before uploading.
+        </div>
+        {% endif %}
 
-<input type="hidden" name="branch" value="{{ branch }}">
-<input type="hidden" name="semester" value="{{ semester }}">
+        <input type="hidden" name="branch" value="{{ branch }}">
+        <input type="hidden" name="semester" value="{{ semester }}">
 
-<button type="submit">Upload Notes</button>
+        <button type="submit" class="primary-btn">
+            Upload Notes
+        </button>
 
-</form>
+    </form>
 
-{% endif %}
+    {% endif %}
 
-<a href="/accounts/dashboard/">Back to Dashboard</a>
-<a href="/notes/my-notes/">My Uploaded Notes</a>
+    <div class="navigation">
+        <a href="/accounts/dashboard/">Back to Dashboard</a>
+        <a href="/notes/my-notes/">My Uploaded Notes</a>
+    </div>
 
 </div>
 
 <script>
-
 const subjectDropdown = document.getElementById('id_subject_catalog');
 const moduleDropdown = document.getElementById('id_module');
 
@@ -163,23 +353,30 @@ if (subjectDropdown && moduleDropdown) {
 
         const subjectId = this.value;
 
-        moduleDropdown.innerHTML = '<option value="">Loading Modules...</option>';
+        moduleDropdown.innerHTML =
+            '<option value="">Loading Modules...</option>';
 
         if (!subjectId) {
-            moduleDropdown.innerHTML = '<option value="">Select Subject First</option>';
+            moduleDropdown.innerHTML =
+                '<option value="">Select Subject First</option>';
             return;
         }
 
-        fetch("{% url 'get_subject_modules' %}?subject_id=" + subjectId)
-            .then(response => response.json())
+        fetch("{% url 'get_subject_modules' %}?subject_id=" + encodeURIComponent(subjectId))
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Module loading failed');
+                }
+                return response.json();
+            })
             .then(data => {
 
-                moduleDropdown.innerHTML = '<option value="">Select Module</option>';
+                moduleDropdown.innerHTML =
+                    '<option value="">Select Module</option>';
 
                 data.forEach(module => {
 
                     const option = document.createElement('option');
-
                     option.value = module.id;
                     option.textContent = module.name;
 
@@ -187,9 +384,19 @@ if (subjectDropdown && moduleDropdown) {
 
                 });
 
+                if (data.length === 0) {
+                    moduleDropdown.innerHTML =
+                        '<option value="">No modules available</option>';
+                }
+
             })
             .catch(error => {
-                moduleDropdown.innerHTML = '<option value="">Unable to load modules</option>';
+
+                moduleDropdown.innerHTML =
+                    '<option value="">Unable to load modules</option>';
+
+                console.error(error);
+
             });
 
     });

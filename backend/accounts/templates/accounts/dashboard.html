@@ -1,271 +1,402 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>RIT Campus Notes Portal</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Campus Notes Portal</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <style>
+        :root {
+            --wheat: #F5DEB3;
+            --cream: #FFFAF1;
+            --magenta: #C02B78;
+            --plum: #29172F;
+            --text: #514353;
+            --muted: #918493;
+            --white: #FFFFFF;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-.sidebar {
-    width: 240px;
-    height: 100vh;
-    background: #172554;
-    color: white;
-    position: fixed;
-    top: 0;
-    left: 0;
-    padding: 25px 18px;
-}
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
 
-.logo {
-    font-size: 21px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--plum);
+            padding: 30px 18px;
+            color: white;
+        }
 
-.college {
-    font-size: 12px;
-    color: #bfdbfe;
-    margin-bottom: 40px;
-}
+        .brand {
+            font-size: 19px;
+            font-weight: bold;
+            line-height: 1.5;
+            color: var(--wheat);
+            padding: 0 12px;
+            margin-bottom: 8px;
+        }
 
-.sidebar a {
-    display: block;
-    color: #dbeafe;
-    text-decoration: none;
-    padding: 14px;
-    margin: 8px 0;
-    border-radius: 8px;
-}
+        .brand-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 43px;
+            height: 43px;
+            background: var(--magenta);
+            border-radius: 12px;
+            margin-right: 8px;
+            vertical-align: middle;
+            color: white;
+            font-size: 22px;
+        }
 
-.sidebar a:hover {
-    background: #2563eb;
-    color: white;
-}
+        .sidebar-subtitle {
+            font-size: 11px;
+            color: #D8C9DA;
+            padding: 0 12px;
+            margin-bottom: 40px;
+        }
 
-.sidebar .logout {
-    background: #dc2626;
-    color: white;
-    margin-top: 35px;
-    text-align: center;
-}
+        .nav-heading {
+            color: #BFAFC3;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 12px;
+        }
 
-.main {
-    margin-left: 240px;
-    padding: 30px;
-}
+        .sidebar a {
+            display: block;
+            color: #F1E8F2;
+            text-decoration: none;
+            padding: 14px;
+            margin: 7px 0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: .2s;
+        }
 
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-    gap: 15px;
-}
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: var(--magenta);
+            color: white;
+        }
 
-.topbar h2 {
-    font-size: 23px;
-}
+        .sidebar .logout {
+            margin-top: 45px;
+            border: 1px solid #A96B91;
+            text-align: center;
+        }
 
-.topbar p {
-    color: #64748b;
-    font-size: 14px;
-    margin-top: 5px;
-}
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
 
-.profile {
-    background: white;
-    padding: 12px 18px;
-    border-radius: 10px;
-    font-weight: bold;
-}
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
 
-.welcome {
-    background: linear-gradient(120deg, #1d4ed8, #2563eb, #3b82f6);
-    color: white;
-    padding: 35px;
-    border-radius: 15px;
-    margin-bottom: 25px;
-}
+        .topbar h2 {
+            color: var(--plum);
+            font-size: 25px;
+        }
 
-.welcome h1 {
-    font-size: 28px;
-    margin-bottom: 12px;
-}
+        .topbar p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 6px;
+        }
 
-.welcome p {
-    color: #dbeafe;
-    line-height: 1.7;
-}
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 12px 17px;
+            border-radius: 30px;
+            border: 1px solid #F0E1E9;
+            color: var(--plum);
+            font-size: 14px;
+            font-weight: bold;
+        }
 
-.section-title {
-    font-size: 21px;
-    margin-bottom: 18px;
-}
+        .profile-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: var(--magenta);
+        }
 
-.student-info {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 30px;
-}
+        .welcome {
+            background: linear-gradient(120deg, #29172F, #572342, #C02B78);
+            color: white;
+            padding: 38px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
 
-.info-card {
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
-}
+        .welcome:after {
+            content: "✦";
+            position: absolute;
+            right: 35px;
+            top: 15px;
+            font-size: 120px;
+            color: rgba(255,255,255,.09);
+        }
 
-.info-card p {
-    color: #64748b;
-    font-size: 13px;
-    margin-bottom: 10px;
-}
+        .welcome h1 {
+            font-size: 29px;
+            margin-bottom: 13px;
+            position: relative;
+            z-index: 1;
+        }
 
-.info-card h3 {
-    color: #1d4ed8;
-    font-size: 18px;
-}
+        .welcome p {
+            color: #F3DCE8;
+            line-height: 1.7;
+            font-size: 14px;
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+        }
 
-.features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 35px;
-}
+        .welcome-tag {
+            display: inline-block;
+            background: var(--wheat);
+            color: var(--plum);
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 17px;
+        }
 
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
-    transition: 0.3s;
-}
+        .section-title {
+            color: var(--plum);
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
 
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 7px 20px rgba(0,0,0,0.08);
-}
+        .student-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
 
-.card-icon {
-    font-size: 30px;
-    margin-bottom: 15px;
-}
+        .info-card {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            border: 1px solid #F0E1E9;
+            box-shadow: 0 4px 15px rgba(41,23,47,.035);
+        }
 
-.card h3 {
-    margin-bottom: 10px;
-}
+        .info-card p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
 
-.card p {
-    color: #64748b;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 18px;
-}
+        .info-card h3 {
+            color: var(--magenta);
+            font-size: 17px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
 
-.card a {
-    display: inline-block;
-    background: #2563eb;
-    color: white;
-    padding: 10px 15px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 13px;
-}
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
 
-.card a:hover {
-    background: #1e40af;
-}
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #F0E1E9;
+            box-shadow: 0 4px 15px rgba(41,23,47,.035);
+            transition: .25s;
+        }
 
-footer {
-    text-align: center;
-    color: #64748b;
-    padding: 20px;
-    font-size: 13px;
-}
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(41,23,47,.09);
+        }
 
-@media (max-width: 900px) {
-    .student-info,
-    .features {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            background: #F9E7F0;
+            color: var(--magenta);
+            border-radius: 14px;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
 
-@media (max-width: 650px) {
-    .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-        padding: 18px;
-    }
+        .card h3 {
+            color: var(--plum);
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
 
-    .college {
-        margin-bottom: 15px;
-    }
+        .card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            min-height: 65px;
+            margin-bottom: 18px;
+        }
 
-    .sidebar a {
-        display: inline-block;
-        padding: 9px;
-        margin: 3px;
-        font-size: 13px;
-    }
+        .card a {
+            display: inline-block;
+            background: var(--magenta);
+            color: white;
+            padding: 11px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
 
-    .sidebar .logout {
-        margin-top: 5px;
-    }
+        .card a:hover {
+            background: var(--plum);
+        }
 
-    .main {
-        margin-left: 0;
-        padding: 18px;
-    }
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 25px 10px;
+            border-top: 1px solid #EEDFE8;
+            font-size: 12px;
+        }
 
-    .topbar {
-        align-items: flex-start;
-        flex-direction: column;
-    }
+        @media(max-width: 1000px) {
+            .student-info,
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
 
-    .welcome {
-        padding: 25px;
-    }
+        @media(max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+                padding: 18px;
+            }
 
-    .welcome h1 {
-        font-size: 23px;
-    }
+            .sidebar-subtitle,
+            .nav-heading {
+                display: none;
+            }
 
-    .student-info,
-    .features {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                padding: 10px;
+                margin: 3px;
+                font-size: 12px;
+            }
+
+            .sidebar .logout {
+                margin-top: 5px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .welcome {
+                padding: 27px 22px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .student-info,
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .card p {
+                min-height: auto;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <div class="sidebar">
 
-    <div class="logo">RIT Notes</div>
-    <div class="college">Rajeev Institute of Technology</div>
+    <div class="brand">
+        <span class="brand-icon">✦</span>
+        CAMPUS NOTES<br>PORTAL
+    </div>
 
-    <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
-    <a href="{% url 'explore_notes' %}">📚 Explore Notes</a>
-    <a href="{% url 'upload_note' %}">⬆ Upload Notes</a>
-    <a href="{% url 'my_notes' %}">📁 My Uploaded Notes</a>
-    <a class="logout" href="{% url 'logout' %}">Logout</a>
+    <div class="sidebar-subtitle">
+        Your Academic Resources Hub
+    </div>
+
+    <div class="nav-heading">MAIN MENU</div>
+
+    <a href="{% url 'dashboard' %}" class="active">
+        🏠 Dashboard
+    </a>
+
+    <a href="{% url 'explore_notes' %}">
+        📚 Explore Notes
+    </a>
+
+    <a href="{% url 'upload_note' %}">
+        ⬆ Upload Notes
+    </a>
+
+    <a href="{% url 'my_notes' %}">
+        📁 My Uploaded Notes
+    </a>
+
+    <a class="logout" href="{% url 'logout' %}">
+        ↪ Logout
+    </a>
 
 </div>
 
@@ -274,21 +405,29 @@ footer {
     <div class="topbar">
         <div>
             <h2>Student Dashboard</h2>
-            <p>Your academic learning space</p>
+            <p>Your personal academic learning space</p>
         </div>
 
         <div class="profile">
-            👤 {{ request.user.full_name }}
+            <span class="profile-icon">👤</span>
+            {{ request.user.full_name }}
         </div>
     </div>
 
     <div class="welcome">
-        <h1>Welcome, {{ request.user.full_name }}! 👋</h1>
+
+        <span class="welcome-tag">YOUR LEARNING SPACE</span>
+
+        <h1>
+            Welcome, {{ request.user.full_name }}! 👋
+        </h1>
 
         <p>
-            Welcome to RIT Campus Notes Portal.
-            Share notes, explore study materials and learn together.
+            Welcome to Campus Notes Portal.
+            Explore study materials, upload your notes
+            and share knowledge with fellow students.
         </p>
+
     </div>
 
     <h2 class="section-title">My Academic Details</h2>
@@ -296,18 +435,18 @@ footer {
     <div class="student-info">
 
         <div class="info-card">
-            <p>USN</p>
+            <p>UNIVERSITY SEAT NUMBER</p>
             <h3>{{ request.user.usn|default:"Not updated" }}</h3>
         </div>
 
         <div class="info-card">
-            <p>Semester</p>
-            <h3>{{ request.user.semester }}</h3>
+            <p>SEMESTER</p>
+            <h3>{{ request.user.semester|default:"Not updated" }}</h3>
         </div>
 
         <div class="info-card">
-            <p>Branch</p>
-            <h3>{{ request.user.get_branch_display }}</h3>
+            <p>BRANCH</p>
+            <h3>{{ request.user.get_branch_display|default:"Not updated" }}</h3>
         </div>
 
     </div>
@@ -318,37 +457,55 @@ footer {
 
         <div class="card">
             <div class="card-icon">📚</div>
+
             <h3>Explore Notes</h3>
+
             <p>
-                Browse all subjects by syllabus, engineering branch
-                and semester. Find available study materials.
+                Browse subjects and discover available
+                study materials for your semester.
             </p>
-            <a href="{% url 'explore_notes' %}">Explore Subjects</a>
+
+            <a href="{% url 'explore_notes' %}">
+                Explore Notes →
+            </a>
         </div>
 
         <div class="card">
-            <div class="card-icon">📤</div>
+            <div class="card-icon">⬆</div>
+
             <h3>Upload Notes</h3>
+
             <p>
-                Share your academic notes with other RIT students.
+                Share your academic notes and useful
+                study resources with other students.
             </p>
-            <a href="{% url 'upload_note' %}">Upload Now</a>
+
+            <a href="{% url 'upload_note' %}">
+                Upload Now →
+            </a>
         </div>
 
         <div class="card">
             <div class="card-icon">📁</div>
+
             <h3>My Uploaded Notes</h3>
+
             <p>
-                View your uploaded notes and check their approval status.
+                View your uploaded materials and
+                check their current status.
             </p>
-            <a href="{% url 'my_notes' %}">My Notes</a>
+
+            <a href="{% url 'my_notes' %}">
+                View My Notes →
+            </a>
         </div>
 
     </div>
 
     <footer>
-        © 2026 RIT Campus Notes Portal |
-        Rajeev Institute of Technology, Hassan
+        © 2026 CAMPUS NOTES PORTAL. All rights reserved.
+        <br>
+        Learn. Share. Grow.
     </footer>
 
 </div>

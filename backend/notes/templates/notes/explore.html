@@ -1,85 +1,266 @@
 
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Explore Notes - RIT Campus Notes Portal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Explore Notes | Campus Notes Portal</title>
 
 <style>
+:root {
+    --wheat: #F5DEB3;
+    --cream: #FFFAF1;
+    --magenta: #C02B78;
+    --plum: #29172F;
+    --text: #514353;
+    --muted: #918493;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background-color: #f0f4f8;
-    margin: 0;
+    background: var(--cream);
+    color: var(--text);
 }
 
 header {
-    background-color: #183b65;
+    background: linear-gradient(120deg, #29172F, #572342, #C02B78);
     color: white;
-    padding: 22px;
+    padding: 45px 25px;
     text-align: center;
 }
 
-.container {
-    width: 85%;
-    margin: 30px auto;
+header .tag {
+    display: inline-block;
+    background: var(--wheat);
+    color: var(--plum);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
 }
 
-.selection, .subjects {
-    background-color: white;
-    padding: 25px;
-    border-radius: 10px;
+header h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #F3DCE8;
+    font-size: 14px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+.selection {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #F0E1E9;
+    box-shadow: 0 5px 20px rgba(41,23,47,.05);
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    color: var(--plum);
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 13px;
     margin-bottom: 25px;
 }
 
-h2 {
-    color: #183b65;
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
 label {
     display: block;
+    color: var(--plum);
     font-weight: bold;
-    margin-top: 15px;
+    font-size: 13px;
+    margin-bottom: 9px;
 }
 
 select {
     width: 100%;
-    padding: 12px;
-    margin-top: 8px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    padding: 14px;
+    background: #FFFAF1;
+    border: 1px solid #E7DCE5;
+    border-radius: 9px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+select:focus {
+    border-color: var(--magenta);
+    box-shadow: 0 0 0 3px #C02B7818;
 }
 
 button {
-    background-color: #183b65;
+    margin-top: 25px;
+    padding: 14px 25px;
+    background: var(--magenta);
     color: white;
-    padding: 12px 20px;
     border: none;
-    border-radius: 5px;
-    margin-top: 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
     cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: var(--plum);
+    transform: translateY(-2px);
+}
+
+.subjects {
+    margin-top: 35px;
+}
+
+.subjects-header {
+    margin-bottom: 20px;
+}
+
+.subjects-header h2 {
+    color: var(--plum);
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.subjects-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
 }
 
 .subject-card {
-    background-color: #f0f4f8;
-    padding: 15px;
-    margin: 12px 0;
-    border-left: 5px solid #2563eb;
-    border-radius: 5px;
+    background: white;
+    padding: 23px;
+    border-radius: 15px;
+    border: 1px solid #F0E1E9;
+    border-left: 5px solid var(--magenta);
+    transition: .2s;
 }
 
-.subject-card a {
-    color: #183b65;
+.subject-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(41,23,47,.08);
+}
+
+.subject-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #F9E7F0;
+    color: var(--magenta);
+    border-radius: 11px;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.subject-card h3 {
+    color: var(--plum);
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.subject-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.view-link {
+    display: inline-block;
+    background: var(--magenta);
+    color: white;
     text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
 }
 
-.subject-card a:hover {
-    text-decoration: underline;
+.view-link:hover {
+    background: var(--plum);
+}
+
+.empty {
+    background: white;
+    padding: 35px;
+    text-align: center;
+    border-radius: 15px;
+    border: 1px solid #F0E1E9;
+    color: var(--muted);
+}
+
+.empty h3 {
+    color: var(--plum);
+    margin-bottom: 10px;
 }
 
 .back {
-    display: block;
+    display: inline-block;
+    margin: 30px 0;
+    color: var(--magenta);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+footer {
     text-align: center;
-    margin: 25px;
-    color: #183b65;
+    padding: 25px;
+    border-top: 1px solid #F0E1E9;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media(max-width: 750px) {
+    .form-grid,
+    .subject-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .selection {
+        padding: 22px;
+    }
+
+    .container {
+        width: 93%;
+    }
 }
 </style>
 </head>
@@ -89,91 +270,144 @@ button {
 {% include 'partials/home_button.html' %}
 
 <header>
-<h1>EXPLORE NOTES</h1>
-<p>Find your subjects and study materials</p>
+    <span class="tag">YOUR LEARNING LIBRARY</span>
+    <h1>Explore Study Notes</h1>
+    <p>Discover subjects, access notes and make learning easier.</p>
 </header>
 
 <div class="container">
 
-<div class="selection">
+    <section class="selection">
 
-<h2>Select Your Details</h2>
+        <h2 class="section-heading">Find Your Study Materials</h2>
 
-<form method="GET">
+        <p class="section-description">
+            Select your syllabus, branch and semester to explore subjects.
+        </p>
 
-<label>Select Syllabus</label>
-<select name="syllabus">
-<option value="VTU" {% if syllabus == "VTU" %}selected{% endif %}>VTU 2022 Scheme</option>
-<option value="Autonomous" {% if syllabus == "Autonomous" %}selected{% endif %}>RIT Autonomous</option>
-</select>
+        <form method="GET">
 
-<label>Select Branch</label>
-<select name="branch" required>
-<option value="">Select Branch</option>
+            <div class="form-grid">
 
-{% for value, label in branches %}
-<option value="{{ value }}" {% if branch == value %}selected{% endif %}>
-{{ label }}
-</option>
-{% endfor %}
+                <div>
+                    <label for="syllabus">Select Syllabus</label>
 
-</select>
+                    <select name="syllabus" id="syllabus">
+                        <option value="VTU"
+                            {% if syllabus == "VTU" %}selected{% endif %}>
+                            VTU 2022 Scheme
+                        </option>
 
-<label>Select Semester</label>
-<select name="semester" required>
-<option value="">Select Semester</option>
+                        <option value="Autonomous"
+                            {% if syllabus == "Autonomous" %}selected{% endif %}>
+                            Autonomous Scheme
+                        </option>
+                    </select>
+                </div>
 
-{% for item in semesters %}
-<option value="{{ item }}" {% if semester == item|stringformat:"s" %}selected{% endif %}>
-Semester {{ item }}
-</option>
-{% endfor %}
+                <div>
+                    <label for="branch">Select Branch</label>
 
-</select>
+                    <select name="branch" id="branch" required>
+                        <option value="">Select Branch</option>
 
-<button type="submit">Show Subjects</button>
+                        {% for value, label in branches %}
+                            <option value="{{ value }}"
+                                {% if branch == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
 
-</form>
+                <div>
+                    <label for="semester">Select Semester</label>
+
+                    <select name="semester" id="semester" required>
+                        <option value="">Select Semester</option>
+
+                        {% for item in semesters %}
+                            <option value="{{ item }}"
+                                {% if semester == item|stringformat:"s" %}selected{% endif %}>
+                                Semester {{ item }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit">
+                Explore Subjects →
+            </button>
+
+        </form>
+
+    </section>
+
+    {% if branch and semester %}
+
+        <section class="subjects">
+
+            <div class="subjects-header">
+                <h2>Available Subjects</h2>
+
+                <p>
+                    Branch: {{ branch }} |
+                    Semester: {{ semester }}
+                </p>
+            </div>
+
+            <div class="subject-grid">
+
+                {% for subject in subjects %}
+
+                    <div class="subject-card">
+
+                        <div class="subject-icon">📚</div>
+
+                        <h3>
+                            {{ subject.code }} - {{ subject.name }}
+                        </h3>
+
+                        <p>
+                            {{ subject.get_subject_type_display }}
+                        </p>
+
+                        <a class="view-link"
+                           href="{% url 'subject_notes' subject.id %}">
+                            View Study Notes →
+                        </a>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="empty">
+                        <h3>No Subjects Found</h3>
+                        <p>
+                            No subjects are currently available
+                            for the selected branch and semester.
+                        </p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+    <a class="back" href="{% url 'dashboard' %}">
+        ← Back to Dashboard
+    </a>
+
 </div>
 
-{% if branch and semester %}
-
-<div class="subjects">
-
-<h2>Available Subjects</h2>
-
-<p><b>Branch:</b> {{ branch }}</p>
-<p><b>Semester:</b> {{ semester }}</p>
-
-{% for subject in subjects %}
-
-<div class="subject-card">
-
-<h3>
-<a href="{% url 'subject_notes' subject.id %}">
-{{ subject.code }} - {{ subject.name }}
-</a>
-</h3>
-
-<p>{{ subject.get_subject_type_display }}</p>
-
-<a href="{% url 'subject_notes' subject.id %}">View Notes</a>
-
-</div>
-
-{% empty %}
-
-<p>No subjects have been added to this semester yet.</p>
-
-{% endfor %}
-
-</div>
-
-{% endif %}
-
-<a class="back" href="{% url 'dashboard' %}">Back to Dashboard</a>
-
-</div>
+<footer>
+    © 2026 CAMPUS NOTES PORTAL. Learn. Share. Grow.
+</footer>
 
 </body>
 </html>
