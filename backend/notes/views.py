@@ -537,6 +537,14 @@ def admin_delete_note(request, note_id):
 # ADMIN VIEW UPLOADED FILE
 # =====================================================
 
+# =====================================================
+# ADMIN VIEW UPLOADED FILE
+# =====================================================
+
+# =====================================================
+# ADMIN VIEW UPLOADED FILE
+# =====================================================
+
 @staff_required
 @require_GET
 def admin_view_note_file(request, note_id):
@@ -546,4 +554,25 @@ def admin_view_note_file(request, note_id):
     if not note.file:
         return HttpResponseNotFound("Uploaded file not found.")
 
-    return redirect(note.file.url)
+    try:
+        public_id = note.file.name.lstrip('/')
+
+        result = cloudinary.api.resource(
+            public_id,
+            resource_type='raw',
+            type='upload'
+        )
+
+        file_url = result.get('secure_url')
+
+        if not file_url:
+            return HttpResponseNotFound(
+                "Cloudinary file URL not available."
+            )
+
+        return redirect(file_url)
+
+    except Exception as e:
+        return HttpResponseNotFound(
+            f"Unable to access uploaded PDF: {str(e)}"
+        )
