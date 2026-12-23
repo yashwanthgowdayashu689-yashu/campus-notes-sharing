@@ -250,13 +250,14 @@ input[type="file"] { background: var(--cream); padding: 13px; }
         {{ form.description }}
         {{ form.description.errors }}
 
-        {{ form.file.label_tag }}
+        <label for="id_file">Select PDF File</label>
         <input
             type="file"
             id="id_file"
             accept=".pdf,application/pdf"
             required
         >
+
         <div class="info">PDF files only. Maximum file size: 10 MB.</div>
 
         <input type="hidden" name="branch" value="{{ branch }}">
@@ -351,9 +352,16 @@ if (uploadForm) {
             return;
         }
 
-        if (!file.name.toLowerCase().endsWith('.pdf') ||
-            (file.type && file.type !== 'application/pdf')) {
-            showStatus('Only PDF files are allowed.', true);
+        // Validate using the filename, not the browser MIME type.
+        const fileName = file.name.toLowerCase().trim();
+
+        if (!fileName.endsWith('.pdf')) {
+            showStatus('Please select a file with a .pdf extension.', true);
+            return;
+        }
+
+        if (file.size === 0) {
+            showStatus('The selected PDF is empty.', true);
             return;
         }
 
@@ -430,7 +438,10 @@ if (uploadForm) {
             // Send only the Cloudinary file ID and note details to Django.
             publicIdInput.value = cloudinaryData.public_id;
 
-            showStatus('PDF uploaded successfully. Saving note details...', false);
+            showStatus(
+                'PDF uploaded successfully. Saving note details...',
+                false
+            );
 
             // Prevent the PDF itself from being sent to Django/Vercel.
             fileInput.disabled = true;
@@ -442,10 +453,15 @@ if (uploadForm) {
 
         } catch (error) {
             console.error('Upload error:', error);
+
             fileInput.disabled = false;
             button.disabled = false;
             button.textContent = 'Upload Notes';
-            showStatus(error.message || 'Upload failed. Please try again.', true);
+
+            showStatus(
+                error.message || 'Upload failed. Please try again.',
+                true
+            );
         }
 
         function showStatus(message, isError) {
