@@ -1,19 +1,24 @@
+
 from datetime import timedelta
-from django.utils import timezone
-from accounts.models import Student, LoginActivity
-from django.http import FileResponse, HttpResponseNotFound, JsonResponse
-from django.views.decorators.http import require_GET
 from functools import wraps
-from django.http import HttpResponseForbidden
-from django.views.decorators.http import require_POST
+
 from django.utils import timezone
-from accounts.models import Student
+from django.http import (
+    FileResponse,
+    HttpResponseNotFound,
+    JsonResponse,
+    HttpResponseForbidden,
+)
+from django.views.decorators.http import require_GET, require_POST
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 
+from accounts.models import Student, LoginActivity
+
 from .forms import NoteUploadForm
 from .models import Note, Subject, Module
+
 
 BRANCHES = [
     ('Computer Science and Engineering', 'Computer Science and Engineering'),
@@ -42,10 +47,14 @@ BRANCH_NAMES = {
 }
 
 
+# STUDENT DASHBOARD
+
 @login_required
 def dashboard(request):
     return render(request, 'accounts/dashboard.html')
 
+
+# EXPLORE NOTES
 
 @login_required
 def explore_notes(request):
@@ -73,6 +82,7 @@ def explore_notes(request):
     })
 
 
+# SUBJECT NOTES
 
 @login_required
 def subject_notes(request, subject_id):
@@ -96,6 +106,8 @@ def subject_notes(request, subject_id):
     })
 
 
+# GET SUBJECT MODULES
+
 @login_required
 def get_subject_modules(request):
 
@@ -116,6 +128,8 @@ def get_subject_modules(request):
     return JsonResponse(data, safe=False)
 
 
+# UPLOAD NOTES
+
 @login_required
 def upload_note(request):
 
@@ -130,15 +144,24 @@ def upload_note(request):
 
     if request.method == 'POST':
 
-        form = NoteUploadForm(
-            request.POST,
-            request.FILES
-        )
+        form = NoteUploadForm(request.POST, request.FILES)
 
         if form.is_valid():
 
-            note = form.save(commit=False)
-            note.uploaded_by = request.user
+            data = form.cleaned_data
+            selected_subject = data['subject_catalog']
+
+            note = Note(
+                title=data['title'],
+                subject=selected_subject.name,
+                subject_catalog=selected_subject,
+                module=data['module'],
+                semester=data['semester'],
+                description=data['description'],
+                file=data['file'],
+                uploaded_by=request.user,
+            )
+
             note.save()
 
             return redirect('my_notes')
@@ -151,12 +174,10 @@ def upload_note(request):
         semester = request.GET.get('semester')
 
         if branch and semester:
-            form = NoteUploadForm(
-                initial={
-                    'branch': branch,
-                    'semester': semester,
-                }
-            )
+            form = NoteUploadForm(initial={
+                'branch': branch,
+                'semester': semester,
+            })
 
     return render(request, 'notes/upload.html', {
         'form': form,
@@ -167,6 +188,8 @@ def upload_note(request):
         'cycle': student_cycle,
     })
 
+
+# ALL APPROVED NOTES
 
 @login_required
 def notes_list(request):
@@ -194,6 +217,8 @@ def notes_list(request):
     })
 
 
+# MY UPLOADED NOTES
+
 @login_required
 def my_notes(request):
 
@@ -209,17 +234,20 @@ def my_notes(request):
 # ADMIN ACCESS CONTROL
 
 def staff_required(view_func):
+
     @wraps(view_func)
     @login_required
     def wrapper(request, *args, **kwargs):
+
         if not request.user.is_staff:
             return HttpResponseForbidden("Admin access only.")
+
         return view_func(request, *args, **kwargs)
+
     return wrapper
 
 
 # ADMIN DASHBOARD
-
 
 @staff_required
 def admin_dashboard(request):
@@ -260,6 +288,7 @@ def admin_dashboard(request):
         'notes/admin/dashboard.html',
         context
     )
+
 
 # ADMIN NOTE MANAGEMENT
 
@@ -349,6 +378,7 @@ def admin_delete_note(request, note_id):
     note.delete()
 
     return redirect('admin_notes')
+
 
 # ADMIN VIEW UPLOADED FILE
 
