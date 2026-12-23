@@ -252,8 +252,18 @@ def upload_note(request):
                     )
 
                     file_size = int(resource.get('bytes', 0))
-                    file_format = resource.get('format', '').lower()
+                    file_format = (
+                        resource.get('format') or ''
+                    ).lower()
                     resource_type = resource.get('resource_type', '')
+
+                    # Cloudinary raw uploads may return an empty
+                    # format. Use the generated .pdf public ID
+                    # extension as a fallback.
+                    is_pdf = (
+                        file_format == 'pdf'
+                        or public_id.lower().endswith('.pdf')
+                    )
 
                     if resource_type != 'raw':
                         form.add_error(
@@ -267,7 +277,7 @@ def upload_note(request):
                             'The uploaded PDF must not exceed 10 MB.'
                         )
 
-                    elif file_format != 'pdf':
+                    elif not is_pdf:
                         form.add_error(
                             None,
                             'Only PDF files are allowed.'
