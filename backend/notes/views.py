@@ -1,10 +1,17 @@
 
+import time
+import uuid
 from datetime import timedelta
 from functools import wraps
 
+import cloudinary
+import cloudinary.api
+from cloudinary.utils import api_sign_request
+from cloudinary.exceptions import Error as CloudinaryError
+
+from django.conf import settings
 from django.utils import timezone
 from django.http import (
-    FileResponse,
     HttpResponseNotFound,
     JsonResponse,
     HttpResponseForbidden,
@@ -47,14 +54,81 @@ BRANCH_NAMES = {
 }
 
 
+# =====================================================
+# CLOUDINARY CONFIGURATION
+# =====================================================
+
+def configure_cloudinary():
+    config = settings.CLOUDINARY_STORAGE
+
+    cloudinary.config(
+        cloud_name=config.get('CLOUD_NAME'),
+        api_key=config.get('API_KEY'),
+        api_secret=config.get('API_SECRET'),
+        secure=True,
+    )
+
+
+# =====================================================
+# GENERATE SECURE DIRECT-UPLOAD SIGNATURE
+# =====================================================
+
+@login_required
+@require_POST
+def cloudinary_upload_signature(request):
+
+    config = settings.CLOUDINARY_STORAGE
+
+    if not all([
+        config.get('CLOUD_NAME'),
+        config.get('API_KEY'),
+        config.get('API_SECRET'),
+    ]):
+        return JsonResponse(
+            {'error': 'Cloudinary is not configured.'},
+            status=503
+        )
+
+    configure_cloudinary()
+
+    timestamp = int(time.time())
+
+    # Separate folder for every logged-in student.
+    public_id = (
+        f"notes/{request.user.pk}/{uuid.uuid4().hex}.pdf"
+    )
+
+    params_to_sign = {
+        'timestamp': timestamp,
+        'public_id': public_id,
+    }
+
+    signature = api_sign_request(
+        params_to_sign,
+        config['API_SECRET']
+    )
+
+    return JsonResponse({
+        'signature': signature,
+        'timestamp': timestamp,
+        'public_id': public_id,
+        'api_key': config['API_KEY'],
+        'cloud_name': config['CLOUD_NAME'],
+    })
+
+
+# =====================================================
 # STUDENT DASHBOARD
+# =====================================================
 
 @login_required
 def dashboard(request):
     return render(request, 'accounts/dashboard.html')
 
 
+# =====================================================
 # EXPLORE NOTES
+# =====================================================
 
 @login_required
 def explore_notes(request):
@@ -82,7 +156,9 @@ def explore_notes(request):
     })
 
 
+# =====================================================
 # SUBJECT NOTES
+# =====================================================
 
 @login_required
 def subject_notes(request, subject_id):
@@ -106,7 +182,9 @@ def subject_notes(request, subject_id):
     })
 
 
+# =====================================================
 # GET SUBJECT MODULES
+# =====================================================
 
 @login_required
 def get_subject_modules(request):
@@ -128,7 +206,9 @@ def get_subject_modules(request):
     return JsonResponse(data, safe=False)
 
 
+# =====================================================
 # UPLOAD NOTES
+# =====================================================
 
 @login_required
 def upload_note(request):
@@ -144,27 +224,80 @@ def upload_note(request):
 
     if request.method == 'POST':
 
-        form = NoteUploadForm(request.POST, request.FILES)
+        form = NoteUploadForm(request.POST)
 
         if form.is_valid():
 
-            data = form.cleaned_data
-            selected_subject = data['subject_catalog']
+            public_id = request.POST.get(
+                'cloudinary_public_id', ''
+            ).strip()
 
-            note = Note(
-                title=data['title'],
-                subject=selected_subject.name,
-                subject_catalog=selected_subject,
-                module=data['module'],
-                semester=data['semester'],
-                description=data['description'],
-                file=data['file'],
-                uploaded_by=request.user,
-            )
+            # Only accept this student's own Cloudinary folder.
+            expected_prefix = f"notes/{request.user.pk}/"
 
-            note.save()
+            if not public_id.startswith(expected_prefix):
+                form.add_error(
+                    None,
+                    'Invalid upload. Please upload your PDF again.'
+                )
 
-            return redirect('my_notes')
+            else:
+                try:
+                    configure_cloudinary()
+
+                    resource = cloudinary.api.resource(
+                        public_id,
+                        resource_type='raw',
+                        type='upload'
+                    )
+
+                    file_size = int(resource.get('bytes', 0))
+                    file_format = resource.get('format', '').lower()
+                    resource_type = resource.get('resource_type', '')
+
+                    if resource_type != 'raw':
+                        form.add_error(
+                            None,
+                            'Invalid uploaded file.'
+                        )
+
+                    elif file_size <= 0 or file_size > 10 * 1024 * 1024:
+                        form.add_error(
+                            None,
+                            'The uploaded PDF must not exceed 10 MB.'
+                        )
+
+                    elif file_format != 'pdf':
+                        form.add_error(
+                            None,
+                            'Only PDF files are allowed.'
+                        )
+
+                    else:
+                        data = form.cleaned_data
+                        selected_subject = data['subject_catalog']
+
+                        note = Note(
+                            title=data['title'],
+                            subject=selected_subject.name,
+                            subject_catalog=selected_subject,
+                            module=data['module'],
+                            semester=data['semester'],
+                            description=data['description'],
+                            uploaded_by=request.user,
+                        )
+
+                        # Save Cloudinary public ID, not PDF bytes.
+                        note.file = public_id
+                        note.save()
+
+                        return redirect('my_notes')
+
+                except CloudinaryError:
+                    form.add_error(
+                        None,
+                        'Could not verify the uploaded PDF. Please try again.'
+                    )
 
     else:
 
@@ -189,7 +322,9 @@ def upload_note(request):
     })
 
 
+# =====================================================
 # ALL APPROVED NOTES
+# =====================================================
 
 @login_required
 def notes_list(request):
@@ -217,7 +352,9 @@ def notes_list(request):
     })
 
 
+# =====================================================
 # MY UPLOADED NOTES
+# =====================================================
 
 @login_required
 def my_notes(request):
@@ -231,7 +368,9 @@ def my_notes(request):
     })
 
 
+# =====================================================
 # ADMIN ACCESS CONTROL
+# =====================================================
 
 def staff_required(view_func):
 
@@ -247,7 +386,9 @@ def staff_required(view_func):
     return wrapper
 
 
+# =====================================================
 # ADMIN DASHBOARD
+# =====================================================
 
 @staff_required
 def admin_dashboard(request):
@@ -261,23 +402,15 @@ def admin_dashboard(request):
 
     context = {
         'total_students': Student.objects.filter(is_staff=False).count(),
-
         'total_notes': Note.objects.count(),
-
         'pending_notes': Note.objects.filter(status='pending').count(),
-
         'approved_notes': Note.objects.filter(status='approved').count(),
-
         'rejected_notes': Note.objects.filter(status='rejected').count(),
-
         'total_logins': LoginActivity.objects.count(),
-
         'total_logouts': LoginActivity.objects.filter(
             logout_at__isnull=False
         ).count(),
-
         'online_students': online_students,
-
         'recent_notes': Note.objects.select_related(
             'uploaded_by', 'subject_catalog'
         ).order_by('-uploaded_at')[:5],
@@ -290,7 +423,9 @@ def admin_dashboard(request):
     )
 
 
+# =====================================================
 # ADMIN NOTE MANAGEMENT
+# =====================================================
 
 @staff_required
 def admin_notes(request):
@@ -313,7 +448,9 @@ def admin_notes(request):
     })
 
 
+# =====================================================
 # APPROVE NOTE
+# =====================================================
 
 @staff_required
 @require_POST
@@ -330,7 +467,9 @@ def approve_note(request, note_id):
     return redirect('admin_notes')
 
 
+# =====================================================
 # REJECT NOTE
+# =====================================================
 
 @staff_required
 @require_POST
@@ -350,7 +489,9 @@ def reject_note(request, note_id):
     return redirect('admin_notes')
 
 
+# =====================================================
 # ADMIN STUDENT MANAGEMENT
+# =====================================================
 
 @staff_required
 def admin_students(request):
@@ -364,7 +505,9 @@ def admin_students(request):
     })
 
 
+# =====================================================
 # DELETE NOTE
+# =====================================================
 
 @staff_required
 @require_POST
@@ -380,7 +523,9 @@ def admin_delete_note(request, note_id):
     return redirect('admin_notes')
 
 
+# =====================================================
 # ADMIN VIEW UPLOADED FILE
+# =====================================================
 
 @staff_required
 @require_GET
@@ -391,7 +536,4 @@ def admin_view_note_file(request, note_id):
     if not note.file:
         return HttpResponseNotFound("Uploaded file not found.")
 
-    return FileResponse(
-        note.file.open('rb'),
-        as_attachment=False
-    )
+    return redirect(note.file.url)

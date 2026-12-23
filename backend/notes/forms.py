@@ -61,7 +61,9 @@ class NoteUploadForm(forms.Form):
         })
     )
 
+    # File is uploaded directly from the browser to Cloudinary.
     file = forms.FileField(
+        required=False,
         help_text='Maximum file size: 10 MB'
     )
 
@@ -70,7 +72,10 @@ class NoteUploadForm(forms.Form):
 
         branch = self.data.get('branch') or self.initial.get('branch', '')
         semester = self.data.get('semester') or self.initial.get('semester', '')
-        subject_id = self.data.get('subject_catalog') or self.initial.get('subject_catalog', '')
+        subject_id = (
+            self.data.get('subject_catalog')
+            or self.initial.get('subject_catalog', '')
+        )
 
         if branch and semester:
             self.fields['subject_catalog'].queryset = Subject.objects.filter(
@@ -85,31 +90,11 @@ class NoteUploadForm(forms.Form):
             ).order_by('number')
 
     def clean_file(self):
+        uploaded_file = self.cleaned_data.get('file')
 
-        uploaded_file = self.cleaned_data['file']
-
-        max_size = 10 * 1024 * 1024
-
-        if uploaded_file.size > max_size:
+        if uploaded_file and uploaded_file.size > 10 * 1024 * 1024:
             raise forms.ValidationError(
                 'File size must not exceed 10 MB.'
             )
 
         return uploaded_file
-
-    def save(self, commit=True):
-
-        note = Note(
-            title=self.cleaned_data['title'],
-            subject=self.cleaned_data['subject_catalog'].name,
-            subject_catalog=self.cleaned_data['subject_catalog'],
-            module=self.cleaned_data['module'],
-            semester=self.cleaned_data['semester'],
-            description=self.cleaned_data['description'],
-            file=self.cleaned_data['file']
-        )
-
-        if commit:
-            note.save()
-
-        return note

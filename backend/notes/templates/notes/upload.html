@@ -4,8 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Upload Notes | CAMPUS NOTES PORTAL</title>
+<title>Upload Notes | RIT CAMPUS NOTES PORTAL</title>
 
 <style>
 :root {
@@ -19,11 +18,7 @@
     --white: #FFFFFF;
     --border: #E9D8E1;
 }
-
-* {
-    box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -31,7 +26,6 @@ body {
     color: var(--text);
     min-height: 100vh;
 }
-
 .container {
     width: 620px;
     max-width: 94%;
@@ -42,12 +36,7 @@ body {
     border-radius: 20px;
     box-shadow: 0 12px 35px rgba(84, 35, 68, 0.09);
 }
-
-.header {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
+.header { text-align: center; margin-bottom: 30px; }
 .logo {
     display: inline-block;
     background: var(--wheat);
@@ -59,25 +48,9 @@ body {
     letter-spacing: 1px;
     margin-bottom: 15px;
 }
-
-h1 {
-    color: var(--plum);
-    font-size: 29px;
-    margin: 5px 0 10px;
-}
-
-.subtitle {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.section-title {
-    color: var(--plum);
-    font-size: 19px;
-    margin: 25px 0 20px;
-}
-
+h1 { color: var(--plum); font-size: 29px; margin: 5px 0 10px; }
+.subtitle { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.section-title { color: var(--plum); font-size: 19px; margin: 25px 0 20px; }
 .step {
     display: inline-flex;
     align-items: center;
@@ -90,7 +63,6 @@ h1 {
     font-size: 13px;
     margin-right: 8px;
 }
-
 label {
     display: block;
     color: var(--plum);
@@ -98,10 +70,7 @@ label {
     font-size: 14px;
     margin: 16px 0 7px;
 }
-
-input,
-select,
-textarea {
+input, select, textarea {
     width: 100%;
     padding: 12px 14px;
     border: 1px solid var(--border);
@@ -113,24 +82,12 @@ textarea {
     outline: none;
     margin-bottom: 8px;
 }
-
-input:focus,
-select:focus,
-textarea:focus {
+input:focus, select:focus, textarea:focus {
     border-color: var(--magenta);
     box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.10);
 }
-
-textarea {
-    min-height: 100px;
-    resize: vertical;
-}
-
-input[type="file"] {
-    background: var(--cream);
-    padding: 13px;
-}
-
+textarea { min-height: 100px; resize: vertical; }
+input[type="file"] { background: var(--cream); padding: 13px; }
 .primary-btn {
     display: block;
     width: 100%;
@@ -145,18 +102,9 @@ input[type="file"] {
     cursor: pointer;
     transition: 0.2s;
 }
-
-.primary-btn:hover {
-    background: var(--magenta-dark);
-    transform: translateY(-1px);
-}
-
-.divider {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 30px 0;
-}
-
+.primary-btn:hover { background: var(--magenta-dark); transform: translateY(-1px); }
+.primary-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
 .info {
     background: #FFF5E3;
     border-left: 4px solid var(--wheat);
@@ -167,7 +115,6 @@ input[type="file"] {
     line-height: 1.6;
     margin: 18px 0;
 }
-
 .error-message {
     background: #FFF0F2;
     color: #A0183D;
@@ -177,20 +124,26 @@ input[type="file"] {
     font-size: 13px;
     margin: 15px 0;
 }
-
-.errorlist {
-    color: #B42345;
+.status-message {
+    display: none;
+    padding: 12px;
+    border-radius: 8px;
     font-size: 13px;
-    padding-left: 20px;
+    line-height: 1.5;
+    margin-top: 15px;
 }
-
-.navigation {
-    display: flex;
-    gap: 12px;
-    margin-top: 25px;
-    flex-wrap: wrap;
+.status-message.info-status {
+    display: block;
+    background: #FFF5E3;
+    color: var(--plum);
 }
-
+.status-message.error-status {
+    display: block;
+    background: #FFF0F2;
+    color: #A0183D;
+}
+.errorlist { color: #B42345; font-size: 13px; padding-left: 20px; }
+.navigation { display: flex; gap: 12px; margin-top: 25px; flex-wrap: wrap; }
 .navigation a {
     flex: 1;
     min-width: 150px;
@@ -204,21 +157,10 @@ input[type="file"] {
     font-weight: bold;
     transition: 0.2s;
 }
-
-.navigation a:hover {
-    background: var(--wheat);
-    border-color: var(--wheat);
-}
-
+.navigation a:hover { background: var(--wheat); border-color: var(--wheat); }
 @media (max-width: 500px) {
-    .container {
-        padding: 23px 18px;
-        margin-top: 20px;
-    }
-
-    h1 {
-        font-size: 24px;
-    }
+    .container { padding: 23px 18px; margin-top: 20px; }
+    h1 { font-size: 24px; }
 }
 </style>
 </head>
@@ -230,7 +172,7 @@ input[type="file"] {
 <div class="container">
 
     <div class="header">
-        <div class="logo">CAMPUS NOTES PORTAL</div>
+        <div class="logo">RIT CAMPUS NOTES PORTAL</div>
         <h1>Upload Your Notes</h1>
         <div class="subtitle">
             Share your study materials and help fellow students learn better.
@@ -247,12 +189,9 @@ input[type="file"] {
     </div>
 
     <form method="GET">
-
         <label for="branch">Select Branch</label>
-
         <select name="branch" id="branch" required>
             <option value="">Select Branch</option>
-
             {% for value, label in branches %}
             <option value="{{ value }}" {% if branch == value %}selected{% endif %}>
                 {{ label }}
@@ -261,10 +200,8 @@ input[type="file"] {
         </select>
 
         <label for="semester">Select Semester</label>
-
         <select name="semester" id="semester" required>
             <option value="">Select Semester</option>
-
             {% for item in semesters %}
             <option value="{{ item }}" {% if semester == item|stringformat:"s" %}selected{% endif %}>
                 Semester {{ item }}
@@ -275,7 +212,6 @@ input[type="file"] {
         <button type="submit" class="primary-btn">
             Show Available Subjects
         </button>
-
     </form>
 
     {% if branch and semester %}
@@ -288,11 +224,11 @@ input[type="file"] {
     </h2>
 
     <div class="info">
-        Fill in the note details, select the subject and module, and attach your study material.
+        Select the subject and module, enter your note details, and attach your PDF.
+        Your PDF will upload directly to secure cloud storage.
     </div>
 
-    <form method="POST" enctype="multipart/form-data">
-
+    <form method="POST" id="note-upload-form">
         {% csrf_token %}
 
         {{ form.non_field_errors }}
@@ -306,7 +242,6 @@ input[type="file"] {
         {{ form.subject_catalog.errors }}
 
         <label for="id_module">Select Module</label>
-
         <select name="module" id="id_module" required>
             <option value="">Select Subject First</option>
         </select>
@@ -316,8 +251,17 @@ input[type="file"] {
         {{ form.description.errors }}
 
         {{ form.file.label_tag }}
-        {{ form.file }}
-        {{ form.file.errors }}
+        <input
+            type="file"
+            id="id_file"
+            accept=".pdf,application/pdf"
+            required
+        >
+        <div class="info">PDF files only. Maximum file size: 10 MB.</div>
+
+        <input type="hidden" name="branch" value="{{ branch }}">
+        <input type="hidden" name="semester" value="{{ semester }}">
+        <input type="hidden" name="cloudinary_public_id" id="cloudinary_public_id">
 
         {% if form.errors %}
         <div class="error-message">
@@ -325,13 +269,11 @@ input[type="file"] {
         </div>
         {% endif %}
 
-        <input type="hidden" name="branch" value="{{ branch }}">
-        <input type="hidden" name="semester" value="{{ semester }}">
+        <div id="upload-status" class="status-message" role="status"></div>
 
-        <button type="submit" class="primary-btn">
+        <button type="submit" class="primary-btn" id="upload-button">
             Upload Notes
         </button>
-
     </form>
 
     {% endif %}
@@ -348,9 +290,7 @@ const subjectDropdown = document.getElementById('id_subject_catalog');
 const moduleDropdown = document.getElementById('id_module');
 
 if (subjectDropdown && moduleDropdown) {
-
-    subjectDropdown.addEventListener('change', function() {
-
+    subjectDropdown.addEventListener('change', function () {
         const subjectId = this.value;
 
         moduleDropdown.innerHTML =
@@ -364,45 +304,158 @@ if (subjectDropdown && moduleDropdown) {
 
         fetch("{% url 'get_subject_modules' %}?subject_id=" + encodeURIComponent(subjectId))
             .then(response => {
-                if (!response.ok) {
-                    throw new Error('Module loading failed');
-                }
+                if (!response.ok) throw new Error('Module loading failed');
                 return response.json();
             })
             .then(data => {
-
                 moduleDropdown.innerHTML =
                     '<option value="">Select Module</option>';
 
                 data.forEach(module => {
-
                     const option = document.createElement('option');
                     option.value = module.id;
                     option.textContent = module.name;
-
                     moduleDropdown.appendChild(option);
-
                 });
 
                 if (data.length === 0) {
                     moduleDropdown.innerHTML =
                         '<option value="">No modules available</option>';
                 }
-
             })
             .catch(error => {
-
                 moduleDropdown.innerHTML =
                     '<option value="">Unable to load modules</option>';
-
                 console.error(error);
-
             });
-
     });
-
 }
 
+/* Direct browser-to-Cloudinary upload */
+const uploadForm = document.getElementById('note-upload-form');
+
+if (uploadForm) {
+    uploadForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        const fileInput = document.getElementById('id_file');
+        const file = fileInput.files[0];
+        const button = document.getElementById('upload-button');
+        const statusBox = document.getElementById('upload-status');
+        const publicIdInput = document.getElementById('cloudinary_public_id');
+
+        if (!uploadForm.reportValidity()) return;
+
+        if (!file) {
+            showStatus('Please select a PDF file.', true);
+            return;
+        }
+
+        if (!file.name.toLowerCase().endsWith('.pdf') ||
+            (file.type && file.type !== 'application/pdf')) {
+            showStatus('Only PDF files are allowed.', true);
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            showStatus('File size must not exceed 10 MB.', true);
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = 'Preparing upload...';
+        showStatus('Preparing secure upload...', false);
+
+        try {
+            const csrfToken = uploadForm.querySelector(
+                '[name=csrfmiddlewaretoken]'
+            ).value;
+
+            // Ask Django for a signed Cloudinary upload request.
+            const signatureResponse = await fetch(
+                "{% url 'cloudinary_upload_signature' %}",
+                {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrfToken
+                    },
+                    credentials: 'same-origin'
+                }
+            );
+
+            const signatureData = await signatureResponse.json();
+
+            if (!signatureResponse.ok) {
+                throw new Error(
+                    signatureData.error || 'Could not prepare secure upload.'
+                );
+            }
+
+            // Upload the PDF directly to Cloudinary.
+            const cloudinaryForm = new FormData();
+            cloudinaryForm.append('file', file);
+            cloudinaryForm.append('api_key', signatureData.api_key);
+            cloudinaryForm.append('timestamp', signatureData.timestamp);
+            cloudinaryForm.append('public_id', signatureData.public_id);
+            cloudinaryForm.append('signature', signatureData.signature);
+
+            button.textContent = 'Uploading PDF...';
+            showStatus(
+                'Uploading your PDF directly to cloud storage. Please wait...',
+                false
+            );
+
+            const cloudinaryResponse = await fetch(
+                'https://api.cloudinary.com/v1_1/' +
+                encodeURIComponent(signatureData.cloud_name) +
+                '/raw/upload',
+                {
+                    method: 'POST',
+                    body: cloudinaryForm
+                }
+            );
+
+            const cloudinaryData = await cloudinaryResponse.json();
+
+            if (!cloudinaryResponse.ok) {
+                throw new Error(
+                    cloudinaryData.error?.message || 'Cloud upload failed.'
+                );
+            }
+
+            if (!cloudinaryData.public_id) {
+                throw new Error('Cloud storage did not return a file ID.');
+            }
+
+            // Send only the Cloudinary file ID and note details to Django.
+            publicIdInput.value = cloudinaryData.public_id;
+
+            showStatus('PDF uploaded successfully. Saving note details...', false);
+
+            // Prevent the PDF itself from being sent to Django/Vercel.
+            fileInput.disabled = true;
+
+            button.textContent = 'Saving Note...';
+
+            // Native submission bypasses this JavaScript submit handler.
+            uploadForm.submit();
+
+        } catch (error) {
+            console.error('Upload error:', error);
+            fileInput.disabled = false;
+            button.disabled = false;
+            button.textContent = 'Upload Notes';
+            showStatus(error.message || 'Upload failed. Please try again.', true);
+        }
+
+        function showStatus(message, isError) {
+            statusBox.textContent = message;
+            statusBox.className = isError
+                ? 'status-message error-status'
+                : 'status-message info-status';
+        }
+    });
+}
 </script>
 
 </body>

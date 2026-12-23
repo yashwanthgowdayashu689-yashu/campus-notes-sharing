@@ -9,14 +9,20 @@ from dotenv import load_dotenv
 import dj_database_url
 
 
-# Base directory
+# ==========================================
+# BASE DIRECTORY AND ENVIRONMENT
+# ==========================================
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load environment variables
+# Load local environment variables
 load_dotenv(BASE_DIR.parent / '.env')
 
 
-# Security settings
+# ==========================================
+# SECURITY SETTINGS
+# ==========================================
+
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
 
 if not SECRET_KEY:
@@ -38,7 +44,6 @@ render_host = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
 if render_host:
     ALLOWED_HOSTS.append(render_host)
 
-# Cloudflare Tunnel
 ALLOWED_HOSTS.append('.trycloudflare.com')
 
 CSRF_TRUSTED_ORIGINS = [
@@ -50,7 +55,10 @@ CSRF_TRUSTED_ORIGINS.append(
 )
 
 
-# Application definition
+# ==========================================
+# APPLICATIONS
+# ==========================================
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -58,12 +66,21 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    # Cloudinary storage
+    'cloudinary',
+    'cloudinary_storage',
+
+    # Project applications
     'accounts',
     'notes',
 ]
 
 
-# Middleware
+# ==========================================
+# MIDDLEWARE
+# ==========================================
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -77,11 +94,17 @@ MIDDLEWARE = [
 ]
 
 
-# URL configuration
+# ==========================================
+# URL CONFIGURATION
+# ==========================================
+
 ROOT_URLCONF = 'core.urls'
 
 
-# Templates
+# ==========================================
+# TEMPLATES
+# ==========================================
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -98,11 +121,17 @@ TEMPLATES = [
 ]
 
 
+# ==========================================
 # WSGI
+# ==========================================
+
 WSGI_APPLICATION = 'core.wsgi.application'
 
 
-# Database
+# ==========================================
+# DATABASE
+# ==========================================
+
 DATABASES = {
     'default': dj_database_url.config(
         default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
@@ -112,21 +141,25 @@ DATABASES = {
 }
 
 
-# Custom Student User Model
+# ==========================================
+# STUDENT AUTHENTICATION
+# ==========================================
+
 AUTH_USER_MODEL = 'accounts.Student'
 
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'login'
 
-
-# Authentication
 AUTHENTICATION_BACKENDS = [
     'accounts.backend.EmailOrUSNBackend',
 ]
 
 
-# Password validation
+# ==========================================
+# PASSWORD VALIDATION
+# ==========================================
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -143,7 +176,10 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Internationalization
+# ==========================================
+# INTERNATIONALIZATION
+# ==========================================
+
 LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'Asia/Kolkata'
@@ -153,20 +189,30 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files
+# ==========================================
+# STATIC FILES AND CLOUDINARY STORAGE
+# ==========================================
+
 STATIC_URL = '/static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+# Cloudinary credentials
+CLOUDINARY_STORAGE = {
+    'CLOUD_NAME': os.environ.get('CLOUDINARY_CLOUD_NAME'),
+    'API_KEY': os.environ.get('CLOUDINARY_API_KEY'),
+    'API_SECRET': os.environ.get('CLOUDINARY_API_SECRET'),
+}
+
+# File storage configuration
 STORAGES = {
     'default': {
-        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+        'BACKEND': 'cloudinary_storage.storage.RawMediaCloudinaryStorage',
     },
     'staticfiles': {
         'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
     },
 }
-
 
 # Uploaded student notes
 MEDIA_URL = '/media/'
@@ -176,7 +222,10 @@ MEDIA_ROOT = Path(
 )
 
 
-# Gmail SMTP Configuration
+# ==========================================
+# EMAIL CONFIGURATION
+# ==========================================
+
 EMAIL_BACKEND = 'core.email_backend.ResendEmailBackend'
 
 RESEND_API_KEY = os.environ.get('RESEND_API_KEY')
@@ -186,17 +235,27 @@ DEFAULT_FROM_EMAIL = 'onboarding@resend.dev'
 PASSWORD_RESET_TIMEOUT = 3600
 
 
-# Security for HTTPS proxy
-SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+# ==========================================
+# SECURITY FOR HTTPS PROXY
+# ==========================================
+
+SECURE_PROXY_SSL_HEADER = (
+    'HTTP_X_FORWARDED_PROTO',
+    'https'
+)
 
 
-# Default primary key
+# ==========================================
+# MSG91 CONFIGURATION
+# ==========================================
+
+MSG91_AUTH_KEY = os.getenv('MSG91_AUTH_KEY')
+
+MSG91_TEMPLATE_ID = os.getenv('MSG91_TEMPLATE_ID')
+
+
+# ==========================================
+# DEFAULT PRIMARY KEY
+# ==========================================
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
-from dotenv import load_dotenv
-import os
-
-load_dotenv(BASE_DIR / ".env")
-
-MSG91_AUTH_KEY = os.getenv("MSG91_AUTH_KEY")
-MSG91_TEMPLATE_ID = os.getenv("MSG91_TEMPLATE_ID")
